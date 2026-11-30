@@ -43,7 +43,7 @@
 
 ## שתי ערמות של דוגמאות
 
-נניח שמודל למד לזהות ספרות בכתב יד. אם נמדוד את הדיוק שלו על אותן דוגמאות שמהן למד, נקבל דיוק אימון. אם נמדוד על דוגמאות שהוחזקו בצד, נקבל דיוק בדיקה. זו החלוקה לאימון ולבדיקה שפגשנו בפרק 2. שגיאת הכללה (generalization error) היא השגיאה הצפויה של המודל על נתונים חדשים; אנו אומדים אותה באמצעות השגיאה על הדוגמאות שבצד [S-ch05-13]. פער הכללה (generalization gap) הוא ההפרש בין שגיאת ההכללה לשגיאת האימון [S-ch05-12].
+נניח שמודל למד לזהות ספרות בכתב יד. אם נמדוד את הדיוק שלו על אותן דוגמאות שמהן למד, נקבל דיוק אימון. אם נמדוד על דוגמאות שהוחזקו בצד, נקבל דיוק בדיקה. זו החלוקה לאימון ולבדיקה שפגשנו בפרק 2. שגיאת הכללה (generalization error) היא השגיאה הצפויה של המודל על נתונים חדשים מאותו מקור [S-ch05-14]. אי אפשר לחשב אותה ישירות, ולכן אומדים אותה באמצעות השגיאה על הדוגמאות שהוחזקו בצד [S-ch05-13]. ההפרש בינה לבין שגיאת האימון נקרא פער הכללה (generalization gap) [S-ch05-12]. יש מחברים שקוראים לפער עצמו "שגיאת הכללה" [S-ch05-10] [S-ch05-12].
 
 דמיינו קורא כתב יד שלא למד את צורת הספרה 4, אלא שינן כל כתם דיו וכל רעד של עט בערמה שהוצגה לו. על הערמה הזאת הוא כמעט לא טועה. כשמגיעה מעטפה מכותב חדש, הוא אובד עצות. לתופעה הזאת קוראים התאמת יתר (overfitting): מודל שתואם את קבוצת האימון (משנן אותה) עד כדי כך שהוא נכשל בחיזוי נכון על נתונים חדשים. הכללה היא ההפך שלה. ובתת-התאמה (underfitting) המודל אינו מנבא טוב אפילו על נתוני האימון [S-ch05-08].
 
@@ -121,3 +121,4 @@
 - [S-ch05-11] Sokolova, M., & Lapalme, G. (2009). A systematic analysis of performance measures for classification tasks. Information Processing & Management, 45(4), 427–437. https://doi.org/10.1016/j.ipm.2009.03.002 (קריאה נוספת; מטא-דאטה בלבד)
 - [S-ch05-12] Hardt, M., & Recht, B. (2022). Patterns, Predictions, and Actions: A story about machine learning, chapter 6: Generalization. Princeton University Press. https://mlstory.org/generalization.html
 - [S-ch05-13] Hardt, M., & Recht, B. (2022). Patterns, Predictions, and Actions: A story about machine learning, chapter 8: Datasets. Princeton University Press. https://mlstory.org/data.html
+- [S-ch05-14] Shalev-Shwartz, S., & Ben-David, S. (2014). Understanding Machine Learning: From Theory to Algorithms. Cambridge University Press. https://doi.org/10.1017/CBO9781107298019

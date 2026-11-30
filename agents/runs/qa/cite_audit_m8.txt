@@ -1,4 +1,4 @@
-bib entries: 66; distinct cited keys: 64
+bib entries: 68; distinct cited keys: 66
 cited but undefined: none
 defined but uncited: ['S-ch06-03', 'S-ch06-07']
 S-ch01-01 | no DOI |  | 
@@ -45,6 +45,7 @@ S-ch05-10 | CROSSREF ERROR | 10.48550/arXiv.1611.03530 | HTTP Error 404: Not Fou
 S-ch05-11 | OK | 10.1016/j.ipm.2009.03.002 | 
 S-ch05-12 | no DOI |  | 
 S-ch05-13 | no DOI |  | 
+S-ch05-14 | OK | 10.1017/CBO9781107298019 | 
 S-ch06-01 | no DOI |  | 
 S-ch06-02 | no DOI |  | 
 S-ch06-03 | OK | 10.1145/3571730 | 
@@ -67,4 +68,5 @@ S-ch07-08 | no DOI |  |
 S-ch07-09 | no DOI |  | 
 S-ch07-10 | OK | 10.1073/pnas.2422633122 | 
 S-ch07-13 | OK | 10.1038/s41598-025-97652-6 | 
-SUMMARY: {'no DOI': 44, 'CROSSREF ERROR': 6, 'CHECK': 1, 'OK': 15}
+S-ch07-14 | OK | 10.2139/ssrn.4573321 | 
+SUMMARY: {'CHECK': 1, 'no DOI': 44, 'CROSSREF ERROR': 6, 'OK': 17}
