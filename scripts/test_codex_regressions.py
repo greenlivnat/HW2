@@ -37,7 +37,10 @@ class CodexRegressions(unittest.TestCase):
 
     def test_ltr_keeps_question_mark(self):
         question = '[LTR:"Can machines think?"]'
-        self.assertIn(r'\textenglish{"Can machines think?"}', inline(question))
+        # M8: the converter now prints English typographic quotes inside [LTR:...]; the intent of
+        # this test (question mark kept inside the LTR span) is unchanged. Original assertion:
+        # r'\textenglish{"Can machines think?"}' (docs/review-evidence/test_codex_regressions.py.txt)
+        self.assertIn('\\textenglish{\u201cCan machines think?\u201d}', inline(question))
 
 
 if __name__ == "__main__":

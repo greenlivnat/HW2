@@ -76,6 +76,19 @@ def qa_bidi():
     (r.ok if base and "unbreakable" in base.group(1) else r.fail)("content boxes unbreakable (IR-09)")
     brk = re.findall(r"\\newenvironment\{(\w+)\}[^\n]*\n?[^\n]*[^n]breakable", cls)
     (r.ok if not brk else r.fail)("no breakable content boxes (IR-09, IR-15)", ", ".join(brk) or "none")
+    # M8 regressions (v1.0.1)
+    pen = all(re.search(rf"\\{p}penalty=10000", cls) for p in ("binop", "rel"))
+    (r.ok if pen else r.fail)("inline math never split across RTL lines (D-m5b-03)", "\\binoppenalty, \\relpenalty = 10000")
+    bib = (ROOT / "references.bib").read_text(encoding="utf-8")
+    heb = sorted({l.strip()[:50] for l in bib.splitlines() if re.search(r"[֐-׿]", l)})
+    (r.ok if not heb else r.fail)("no Hebrew inside the English IEEE bibliography (D-m5b-06)", "; ".join(heb[:3]))
+    bare = []
+    for p in txt_units():
+        for n, line in enumerate(body(p).splitlines(), 1):
+            for m in re.finditer(r'"[A-Za-z][^"֐-׿]*[?!.]"', line):
+                if not line[:m.start()].endswith("[LTR:"):
+                    bare.append(f"{p.name}:{n} {m[0][:30]}")
+    (r.ok if not bare else r.fail)("English quotation ending in punctuation is wrapped in [LTR:] (CR-04)", "; ".join(bare[:3]))
     if PDF.exists():
         t = run(["pdftotext", "-enc", "UTF-8", "-f", "9", "-l", "9", str(PDF), "-"]).stdout
         heb = len(re.findall(r"[\u0590-\u05FF]", t))
@@ -258,6 +271,16 @@ def qa_typeset():
             if re.search(r"\\[A-Za-z]+|_\{|\^\{|\b[A-Za-z]_[A-Za-z0-9]\b|\d\^\d|textbackslash|textasciicircum", l):
                 rawtex.append(f"p{i}: {l.strip()[:50]}")
     (r.ok if not rawtex else r.fail)("no raw TeX markup in the PDF text", "; ".join(rawtex[:4]))
+    # M8 regressions (v1.0.1): a URL never breaks right after its scheme; citations are tied to
+    # the preceding word, so a bare "[36]." cannot open a line or a page.
+    plain = run(["pdftotext", "-enc", "UTF-8", str(PDF), "-"]).stdout
+    # pdftotext joins a broken URL with a space ("https: //osha...", v1.0 entry [60])
+    cut = [m[0] for m in re.finditer(r"https?:/{0,2}\s+/*\S{0,20}", plain)]
+    (r.ok if not cut else r.fail)("no URL broken right after its scheme (D-m5b-06)", "; ".join(cut[:3]))
+    loose = [f"{f.name}:{n}" for f in sorted((ROOT / "latex" / "chapters").glob("*.tex"))
+             for n, l in enumerate(f.read_text(encoding="utf-8").splitlines(), 1)
+             if " \\cite{" in l and not l.startswith("\\figurenote")]
+    (r.ok if not loose else r.fail)("in-text citations tied to the previous word (no widow \"[36].\")", ", ".join(loose[:5]))
     (r.ok if pages >= MIN_PAGES else r.fail)(f"at least {MIN_PAGES} pages", f"{pages} pages")
     ph = [p.name for p in txt_units() if re.search(r"\[ממתין", body(p))]
     (r.ok if not ph else r.fail)("no placeholders in TXT sources", ", ".join(ph))
