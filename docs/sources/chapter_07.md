@@ -5,6 +5,7 @@
 - **נושאי הפרק (PRD סעיף 5):** השפעות על לימודים ועבודה; שיתוף פעולה אדם–מכונה (human-in-the-loop); מיומנויות בדיקת תוצרים; מחשבה לעתיד. המחשה: תרחיש, סיכום ושאלות.
 - **סיכום:** 9 רשומות מאומתות (S-ch07-01 עד S-ch07-09). שתיים מהן ברמת טקסט מלא (S-ch07-06, ‏S-ch07-08), שש ברמת תקציר או תקציר-עמוד, ואחת ברמת מטא-דאטה בלבד.
 - **סבב 2: נוספו מקורות על השפעת AI על למידה** (S-ch07-10 עד S-ch07-13; שני מחקרים אמפיריים שפוטים, אחד מראה תועלת ואחד מראה נזק פוטנציאלי. שתי רשומות ברמת טקסט מלא דרך Europe PMC, ושתיים ברמת מטא-דאטה בלבד).
+- **עדכון M8, סבב 1 (2026-11-30, ביקורת Codex של ליאת, CR-01 ו-CR-02):** נוספו S-ch07-14 (נייר העבודה של Dell'Acqua et al., HBS WP 24-013, טקסט מלא מעותק מוסדי) ו-S-ch07-15 (דף סיכום של HBS AI Institute, 2026). ב-S-ch07-04 נוספה הכרעה על "19% מול 19 נקודות אחוז". ב-S-ch07-10 נוספו ציטוטים מילוליים על בדיקת 57 הבעיות. נוסף סעיף "מה מותר ומה אסור (M8)". סה"כ 15 רשומות.
 - **הערה כללית לכותב:** כל המספרים מהמחקרים האמפיריים תקפים רק לאוכלוסייה ולמשימה שנבדקו. אין להציג אותם כ"השפעת AI על העבודה" באופן כללי.
 
 ---
@@ -83,6 +84,10 @@
   - במשימות שבתוך גבול היכולת: "completing 12.2% more tasks and completing them 25.1% more quickly", ואיכות גבוהה יותר באופן מובהק.
   - במשימה שמחוץ לגבול: "subjects using AI were 19% less likely to produce correct solutions compared with those without AI".
 - **הערה:** קיימת גם גרסת נייר עבודה של HBS משנת 2023, אך דף HBS וקובץ ה-PDF החזירו 403 ולא אומתו. נתונים שמופיעים רק בגרסת נייר העבודה (למשל אחוז שיפור האיכות או ניסוח ב"נקודות אחוז") **לא אומתו** ואין להשתמש בהם.
+  - **(M8, אומת ב-2026-11-30) ההערה הקודמת עודכנה, לא נמחקה:** נייר העבודה נקרא עכשיו בטקסט מלא דרך עותק אחר (ראו S-ch07-14). שם ה-19 הוא במפורש **הפרש מוחלט בנקודות אחוז**. לכן האיסור על "נקודות אחוז" חל רק כשמייחסים את הניסוח ל-S-ch07-04 לבדו. מותר להשתמש בו בייחוס ל-S-ch07-14.
+  - **(M8) הכרעה על ה-19:** התקציר השפוט (Crossref ו-OpenAlex, אוחזרו שוב ב-2026-11-30) עדיין אומר מילולית "subjects using AI were 19% less likely to produce correct solutions compared with those without AI". הטקסט המלא של הגרסה השפוטה **לא נגיש**: pubsonline.informs.org החזיר 403 בשלוש כתובות, ולפי OpenAlex הגרסה השפוטה אינה בגישה פתוחה. **"סעיף 5.2" שליאת מפנה אליו לא אומת**, ואין לצטט אותו.
+  - **(M8) פרשנות (חשבון, לא ציטוט):** לפי נייר העבודה, בקבוצת הביקורת היו כ-84.5% פתרונות נכונים, ובשתי קבוצות ה-AI ‏60% ו-70%. ירידה יחסית של 19% מ-84.5% הייתה נותנת כ-68.4%. הפרש מוחלט של 19 נקודות מתאים לממוצע שתי הקבוצות (65%). המספרים ב-S-ch07-15 (‏70.6% ו-60%) נותנים ממוצע של 65.3%, כלומר הפרש של כ-19.2 נקודות. **המסקנה הסבירה:** ה-"19%" בתקציר השפוט הוא ניסוח לא מדויק של הפרש של 19 נקודות אחוז. אבל זו הסקה, ולא נוסח שאומת בגוף הגרסה השפוטה.
+  - **(M8) משימה אחת:** הניסוח המילולי של התקציר השפוט סביב המילה "task" לא נשלף הפעם (הכלי החזיר רק את חצי המשפט עם ה-19%), ולכן לא אומת ממנו. בנייר העבודה: "For a task selected to be outside the frontier". ב-S-ch07-15: "the task outside the frontier (the brand strategy case)". כלומר, משימה ניסויית אחת מחוץ לגבול.
 
 ### S-ch07-05
 - **מחברים:** Saleema Amershi, Dan Weld, Mihaela Vorvoreanu, Adam Fourney, Besmira Nushi, Penny Collisson, Jina Suh, Shamsi Iqbal, Paul N. Bennett, Kori Inkpen, Jaime Teevan, Ruth Kikin-Gil, Eric Horvitz
@@ -189,6 +194,12 @@
   - Abstract: "Without guardrails, students attempt to use GPT-4 as a “crutch” during practice problem sessions". במבוא: התלמידים "often use GPT Base as a “crutch” by asking for and copying solutions".
   - Student Perception: התלמידים "did not perceive that they performed worse or learned less" (כלומר, לא הרגישו בנזק).
   - Potential Mechanism: "GPT Base gives a correct answer only 51% of the time on average." (בהקשר של התרגילים בניסוי.)
+  - **(M8, אומת ב-2026-11-30) פרטי הבדיקה של ה-51%**, מתת-הסעיף "GPT Errors vs. Student Performance" בתוך "Potential Mechanism: Asking for Solutions" (ציטוטים מילוליים; הכלי קיצר משפטים ארוכים, ולכן חלקם חלקיים):
+    - "We first quantify error rates by repeatedly querying GPT Base using the most common message used by students" (חלקי).
+    - "For each of the 57 total practice problems, we ask GPT Base for the answer ten times (resetting the system between queries)" (חלקי).
+    - "We find that GPT Base gives a correct answer only 51% of the time on average" (חלקי).
+    - כיתוב איור 2 באותו סעיף: "error for 57 practice problems across grades and sessions." (חלקי).
+    - **מסקנה:** כל הפרטים שנוספו לפרק 7 בשורה 26 מאושרים: 57 בעיות תרגול, עשר פניות לכל בעיה, איפוס בין פניות, ו-51% מתייחס ל-GPT Base ולבדיקה הזו. פרט נוסף שהפרק לא מזכיר: הפניות נוסחו לפי ההודעה הנפוצה ביותר של התלמידים. לפי האחזור, אין בטקסט מקום אחר שמזכיר "reset" או "ten times".
   - Abstract (ציטוט המחברים): "unfettered access to GPT-4 can harm educational outcomes."
 - **מגבלה:** בית ספר אחד בטורקיה, מתמטיקה בתיכון, ארבעה מפגשים. אין להכליל לסטודנטים באוניברסיטה או לכל תחומי הלימוד. ה-17% הוא ביחס לביצועי תלמיד ממוצע בקבוצת הביקורת.
 
@@ -242,6 +253,64 @@
   - מגבלות והשלכות: המחברים "do not presume that structured AI tutoring will always outperform in-class active learning in all contexts", וכן: "an AI tutor should not replace in-person teaching" (בהקשר של "flipped classroom").
 - **מגבלה:** קורס אחד, מוסד אחד, שני שיעורים, למידה ראשונית של חומר. מורה AI **מובנה עם מעקות פדגוגיים**, ולא צ'טבוט כללי.
 
+### S-ch07-14 (M8, אומת ב-2026-11-30)
+- **מחברים:** Fabrizio Dell'Acqua, Edward McFowland III, Ethan Mollick, Hila Lifshitz-Assaf, Katherine C. Kellogg, Saran Rajendran, Lisa Krayer, François Candelon, Karim R. Lakhani (לפי עמוד השער)
+- **כותרת:** Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of AI on Knowledge Worker Productivity and Quality
+- **שנה:** 2023 (בעמוד הכותרת הפנימי: September 22, 2023; ‏"Copyright © 2023")
+- **מוציא לאור:** Harvard Business School, Working Paper 24-013. גם ב-SSRN (בתחתית כל עמוד: "Electronic copy available at: https://ssrn.com/abstract=4573321").
+- **DOI:** 10.2139/ssrn.4573321 (רשומת SSRN; לפי OpenAlex זו "submittedVersion" של אותה עבודה כמו S-ch07-04)
+- **URL שנקרא:** https://mitsloan.mit.edu/sites/default/files/2023-10/SSRN-id4573321.pdf
+- **תאריך גישה:** 2026-11-30
+- **סוג:** נייר עבודה (לא שפוט)
+- **רמת גישה:** טקסט מלא (קובץ ה-PDF נשמר, ועמודי ה-PDF‏ 1–6 ו-16–20 נקראו ישירות: עמוד השער, התקציר, המבוא וסעיפים 3.1 (סוף), 3.2, 3.3 ותחילת 4). שאר הנספחים והטבלאות לא נקראו.
+- **הסתייגות על העותק:** העותק נמצא באתר של MIT Sloan School of Management, המוסד של המחברת השותפה Katherine C. Kellogg (לפי עמוד השער). זה אינו עותק של HBS או של SSRN עצמם (שניהם החזירו 403). תוכן הקובץ זהה לגרסת SSRN לפי חותמת התחתית. עמוד השער אומר "Working papers are in draft form".
+- **אמינות:** בינונית-גבוהה. אותם מחברים ואותו ניסוי כמו S-ch07-04, אבל גרסה טיוטתית שלא עברה שיפוט, והמספרים בה עשויים להיות שונים מהגרסה השפוטה (ראו S-ch07-15: ‏31% ו-11% מול 43% ו-17% כאן).
+- **טענות נתמכות (ציטוטים מילוליים):**
+  - Abstract (עמ' 2 בממוספר): "For a task selected to be outside the frontier, however, consultants using AI were 19 percentage points less likely to produce correct solutions compared to those without AI."
+  - Abstract: "The pre-registered experiment involved 758 consultants comprising about 7% of the individual contributor-level consultants at the company." ושלושה תנאים: "no AI access, GPT-4 AI access, or GPT-4 AI access with a prompt engineering overview."
+  - סעיף 3.2 "Quality Disruptor - Outside the frontier", עמ' 14: "For this task outside the frontier, our primary metric of evaluation is 'correctness.'" (משתנה בינארי.)
+  - סעיף 3.2, עמ' 14: "Subjects in the control group were correct about this exercise about 84.5% of the time, while the AI conditions scored at 60% and 70% (for an average decrease of 19 percentage points when combining the AI treatment conditions and comparing them to the control condition)."
+  - סעיף 3.2, עמ' 14 (רגרסיה, Table 4): "Both AI treatments— GPT + Overview and GPT Only — show a significant negative impact, with the GPT + Overview group experiencing a more pronounced decrease (24 percentage points versus 13 percentage points)."
+  - סעיף 3.2, עמ' 13: המשימה נבנתה כך ש"AI would struggle without extensive guidance". היא מבוססת על case עסקי עם גיליון נתונים וראיונות, והפתרון הנכון דרש לשלב תובנות מהראיונות (פרפרזה).
+  - סעיף 3.2, עמ' 15: גם מי שטעו בתשובה קיבלו עם AI ציון **איכות** גבוה יותר להמלצות: "regardless of the correctness of their answer" (חלקי).
+  - סעיף 3.3, עמ' 15: "Outside of it, humans relied too much on the AI and were more likely to make mistakes." (פרשנות המחברים.)
+- **מה אסור:** להציג את 84.5%, ‏60% ו-70% כמספרי הגרסה השפוטה. הם מנייר העבודה. לא לייחס ל-S-ch07-04 את "percentage points".
+
+### S-ch07-15 (M8, אומת ב-2026-11-30)
+- **מחבר:** HBS AI Institute (לפי הדף: "HBS AI Content & Learning" ו-"HBS and HBS AI Affiliate Research")
+- **כותרת:** Back to the Beginnings of AI at Work
+- **שנה:** 2026 (הדף מתוארך April 9, 2026)
+- **מוציא לאור:** Harvard Business School, AI Institute (אתר מוסדי; ‏d3.harvard.edu מפנה לשם)
+- **URL:** https://aiinstitute.hbs.edu/?p=29980 (הכתובת https://d3.harvard.edu/?p=29980 החזירה 301 לכתובת הזו)
+- **תאריך גישה:** 2026-11-30
+- **סוג:** דף סיכום מוסדי של מחקר (מקור משני, לא שפוט)
+- **רמת גישה:** טקסט מלא (של הדף)
+- **אמינות:** בינונית. זה סיכום של המכון שאליו שייכים חלק מהמחברים, והוא מפנה ל-DOI של הגרסה השפוטה. אבל הוא אינו המאמר, ולא ידוע מאיזו גרסה נלקחו המספרים.
+- **טענות נתמכות (ציטוטים מילוליים):**
+  - הדף מציין שהמחקר פורסם ב-Organization Science במרץ 2026, עם DOI ‏10.1287/orsc.2025.21838 (פרפרזה).
+  - "But for the task outside the frontier (the brand strategy case), the results flipped sharply."
+  - "The control group (no AI) answered correctly 84.5% of the time."
+  - "Among consultants using AI, accuracy fell to 70.6% for those with GPT access" ו-"60% for those with access and the prompt-engineering overview" (ציטוטים חלקיים).
+  - "Bottom-half performers improved by 31% on the experimental task; top-half performers improved by 11%." (שונה מ-43% ו-17% בנייר העבודה, S-ch07-14.)
+  - בדף **אין** "19%" ואין "percentage points".
+- **שימוש:** רק כחיזוק משני לשיעורי ההצלחה ולכך שמדובר במשימה אחת. עדיף לייחס מספרים ל-S-ch07-14 ולציין שהם מנייר העבודה.
+
+---
+
+## מה מותר ומה אסור לטעון על Dell'Acqua et al. ועל בדיקת ה-51% (M8)
+
+**מותר:**
+- "במשימה שמחוץ לגבול, מי שנעזרו ב-AI היו בסבירות נמוכה ב-19% לתת פתרון נכון" [S-ch07-04], בניסוח התקציר השפוט.
+- "בגרסת נייר העבודה, שיעור הפתרונות הנכונים היה כ-84.5% בקבוצת הביקורת, לעומת 60% ו-70% בשתי קבוצות ה-AI, כלומר ירידה ממוצעת של כ-19 נקודות אחוז" [S-ch07-14].
+- **ניסוח בטוח שלא מכריע בין הפרשנויות:** "במשימה שמחוץ לגבול, מי שנעזרו במערכת הגיעו לפתרון נכון בתדירות נמוכה בבירור מקבוצת הביקורת (לפי התקציר השפוט, '19% less likely')" [S-ch07-04].
+- משימה ניסויית אחת מחוץ לגבול [S-ch07-14; S-ch07-15].
+- בדיקת ה-51%: ‏57 בעיות תרגול, עשר פניות לכל אחת עם איפוס, ‏GPT Base, ‏51% תשובות נכונות בממוצע [S-ch07-10, ‏"GPT Errors vs. Student Performance"].
+
+**אסור:**
+- לייחס "נקודות אחוז" ל-S-ch07-04 לבדו, או לצטט "סעיף 5.2" של הגרסה השפוטה. הגוף שלה לא נקרא.
+- להציג את 84.5%, ‏60% ו-70% כמספרי הגרסה השפוטה.
+- לחשב "ירידה של 22%" או כל ירידה יחסית אחרת ולייחס אותה למחברים.
+
 ---
 
 ## דוגמאות, נוסחאות ונתונים
@@ -262,6 +331,8 @@
 | 12 (סבב 2) | התלמידים לא חשו שלמדו פחות | אותו ניסוי | S-ch07-10, ‏Student Perception |
 | 13 (סבב 2) | רווח למידה חציוני "over double"; גודל אפקט 0.73–1.3 סטיות תקן (0.63 במודל לינארי) | 194 סטודנטים, קורס מבוא לפיזיקה (PS2), סתיו 2023, ‏RCT ‏crossover, שני שיעורים | S-ch07-13, ‏Results |
 | 14 (סבב 2) | זמן חציוני 49 דקות עם מורה ה-AI; ‏70% פחות מ-60 דקות | אותו ניסוי | S-ch07-13, ‏Time on task |
+| 15 (M8) | משימה אחת מחוץ לגבול: ‏84.5% נכונים בביקורת מול 60% ו-70% בשתי קבוצות ה-AI; ירידה ממוצעת של 19 **נקודות אחוז** | 758 יועצי BCG, **גרסת נייר העבודה (2023)** | S-ch07-14, תקציר וסעיף 3.2 (עמ' 14) |
+| 16 (M8) | ‏GPT Base: ‏57 בעיות תרגול × 10 פניות עם איפוס, ‏51% נכונות בממוצע | תרגילי המתמטיקה בניסוי בטורקיה | S-ch07-10, ‏"GPT Errors vs. Student Performance" |
 
 **דוגמה רעיונית לסבב 2 (פרשנות, לא עובדה):** שני המחקרים משלימים זה את זה. ב-S-ch07-10 צ'טבוט "פתוח" שיפר את התרגול אבל פגע בלמידה, וגרסה עם מעקות (רמזים במקום תשובות) ביטלה את הנזק. ב-S-ch07-13 מורה AI מובנה לפי עקרונות פדגוגיים הוביל ללמידה רבה יותר. המסר הזהיר: עיצוב הכלי ואופן השימוש בו חשובים, לא רק עצם השימוש. אין להציג זאת כ"AI משפר / פוגע בלמידה" באופן כללי.
 
@@ -290,6 +361,10 @@
 1ג. **(סבב 2) קריאת הטקסט המלא:** S-ch07-10 ו-S-ch07-13 נקראו דרך שאלות ממוקדות לכלי האחזור, ולא ברצף. הציטוטים שנרשמו אומתו, אך פרטים אחרים בגוף המאמרים (טבלאות, רווחי סמך, מספר התלמידים המדויק ב-Bastani) לא נבדקו.
 2. **גיל מינימום בהנחיות UNESCO:** הדף שנקרא אינו מציין גיל. כל גיל ספציפי **לא אומת**, והמסמך המלא (unesdoc) החזיר 403.
 3. **גרסת נייר העבודה של Dell'Acqua et al. (HBS, 2023):** לא אומתה (403). אין להשתמש בנתונים שאינם מופיעים בתקציר השפוט.
+   - **(M8, 2026-11-30) עודכן:** נייר העבודה נקרא בטקסט מלא מעותק מוסדי (S-ch07-14). מותר להשתמש בנתונים שלו **בייחוס אליו** ובציון שזו גרסת נייר עבודה. **הטקסט המלא של הגרסה השפוטה עדיין לא אומת** (‏pubsonline.informs.org: ‏403; אין עותק פתוח לפי OpenAlex; חיפוש ב-WRAP וב-DASH לא העלה עותק). "סעיף 5.2" לא אומת.
+3א. **(M8) מספרי הגרסה השפוטה מול נייר העבודה:** S-ch07-15 מדווח 31% ו-11% לחצאי המיומנות, ונייר העבודה 43% ו-17%. ייתכן שגם מספרים אחרים השתנו בין הגרסאות. לא נבדק.
+3ב. **(M8) ‏Kestin et al. (S-ch07-13):** לא אומת כמה מתוך 194 הסטודנטים הזכאים נכללו בפועל בניתוח. הפרק אומר "עם 194 סטודנטים".
+3ג. **(M8) ‏Brynjolfsson et al. (S-ch07-03):** לפי התקציר זו הטמעה מדורגת, ולא ניסוי אקראי. תכנון הזיהוי הסיבתי לא נקרא.
 4. **נוסח ה-Official Journal של ה-AI Act ב-EUR-Lex:** כל ארבעת הניסיונות החזירו תוכן ריק. הנוסח נקרא דרך אתר הנציבות (נוסח מאוחד). תאריך הפרסום ב-OJ (12 ביולי 2024) ותיקונים מאוחרים לתקנה הופיעו רק בתוצאות חיפוש ו**לא אומתו** בפתיחה ישירה.
 5. **תחזיות לעתיד שוק העבודה** (למשל מספרי משרות שייווצרו או ייעלמו): לא נבדק אף מקור. אין להכניס לפרק מספרים כאלה.
 6. **מחקר אמפירי על הטיית אוטומציה** (מעבר להגדרה המשפטית): לא נבדק. הטענה שאנשים נוטים לסמוך יותר מדי על מערכות אוטומטיות נתמכת כרגע רק כמושג בס' 14(4)(b), ולא כממצא מחקרי.
@@ -333,3 +408,17 @@
 | 30 (סבב 2) | https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12232635/fullTextXML | OK | נשלף פעמיים (שאלות ממוקדות). ‏S-ch07-10 |
 | 31 (סבב 2) | https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12179260/fullTextXML | OK | נשלף פעמיים (שאלות ממוקדות). ‏S-ch07-13 |
 | 32 (סבב 2) | https://api.crossref.org/works/10.1073/pnas.2518204122 | OK | ‏S-ch07-11 (אין תיאור של מה תוקן) |
+| 33 (M8) | https://api.openalex.org/works/doi:10.1287/orsc.2025.21838 | OK | שני מיקומים: הגרסה השפוטה (לא פתוחה) ו-SSRN (‏submittedVersion, פתוחה). אין pdf_url |
+| 34 (M8) | https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12232635/fullTextXML | OK | ציטוטי בדיקת 57 הבעיות. ‏S-ch07-10 |
+| 35 (M8) | https://api.crossref.org/works/10.1287/orsc.2025.21838 | OK | התקציר השפוט: "19% less likely". אין רישיון |
+| 36 (M8) | https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4573321 | FAILED | HTTP 403 |
+| 37 (M8) | https://pubsonline.informs.org/doi/10.1287/orsc.2025.21838 | FAILED | HTTP 403 |
+| 38 (M8) | https://www.hbs.edu/ris/Publication%20Files/24-013_d9b45b68-9e74-42d6-a1c6-c72fb70c7282.pdf | FAILED | HTTP 403 |
+| 39 (M8) | https://api.openalex.org/works/doi:10.2139/ssrn.4573321 | OK | אותה רשומת OpenAlex (W7135096569) |
+| 40 (M8) | https://api.semanticscholar.org/graph/v1/paper/DOI:10.2139/ssrn.4573321?fields=title,year,openAccessPdf,abstract,externalIds | OK | ‏openAccessPdf מפנה ל-DOI של SSRN בלבד; אין תקציר |
+| 41 (M8) | WebSearch: "jagged technological frontier" "19 percentage points"... | OK (חיפוש) | שימש לאיתור העותק ב-MIT Sloan בלבד. סיכום מנוע החיפוש לא שימש כמקור |
+| 42 (M8) | https://pubsonline.informs.org/doi/full/10.1287/orsc.2025.21838?af=R | FAILED | HTTP 403 |
+| 43 (M8) | https://mitsloan.mit.edu/sites/default/files/2023-10/SSRN-id4573321.pdf | OK | הממיר לא חילץ טקסט. הקובץ נשמר ועמודי PDF‏ 1–6 ו-16–20 נקראו ישירות. ‏S-ch07-14 |
+| 44 (M8) | WebSearch: Dell'Acqua ... accepted manuscript wrap.warwick OR dash.harvard | OK (חיפוש) | לא נמצא עותק של הגרסה השפוטה |
+| 45 (M8) | https://d3.harvard.edu/?p=29980 | FAILED (הפניה) | 301 אל aiinstitute.hbs.edu |
+| 46 (M8) | https://aiinstitute.hbs.edu/?p=29980 | OK | נשלף פעמיים. ‏S-ch07-15 |
