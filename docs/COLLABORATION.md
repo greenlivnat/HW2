@@ -7,7 +7,7 @@
 | תאריך | commit | מחבר ב-Git | מה קרה |
 |---|---|---|---|
 | 2026-11-17 | `85021c6` | ‏`greenlivnat` (החשבון של לבנת) | Initial commit: יצירת הריפוזיטורי `greenlivnat/HW2` ב-GitHub |
-| 2026-11-16 עד 2026-11-20 | ‏`32317ba` … `0d5a0ad` (20 commits) | ‏`AI Book Project` (זהות Git מקומית, החלטה D3) | פיתוח הספר ב-Claude Code, ‏M1 עד M7. לפי ה-README (הסעיף שליאת כתבה) "שלב הפיתוח המקורי בהובלת לבנת באמצעות Claude Code" |
+| 2026-11-17 עד 2026-11-20 | ‏`9092765` … `0d5a0ad` (15 commits) | ‏`AI Book Project` (זהות Git מקומית, החלטה D3) | פיתוח הספר ב-Claude Code, ‏M1 עד M7. לפי ה-README (הסעיף שליאת כתבה) "שלב הפיתוח המקורי בהובלת לבנת באמצעות Claude Code" |
 | 2026-11-20 | ‏`f741a0e`, ‏`0d5a0ad` | ‏`AI Book Project` | v1.0: מיזוג עם ה-initial commit, ‏push ותגיות v0.1 עד v1.0 (רשומה 012 ב-`docs/PROMPT_HISTORY.md`) |
 | 2026-11-27 | [`f2aa6d0`](https://github.com/greenlivnat/HW2/commit/f2aa6d0), ‏[`1cb4a5d`](https://github.com/greenlivnat/HW2/commit/1cb4a5d) | ‏**Liat Kafezider** | הביקורת העצמאית ב-Codex: תיעוד, טלאי מוצע, בדיקות רגרסיה, ‏Skills של Codex ופרומפטים 15–18. ה-push היה לענף `liat/assignment02-critical-review` |
 | 2026-11-27 | [PR #1](https://github.com/greenlivnat/HW2/pull/1) | נפתח מהענף של ליאת (לפי `COLLABORATION.md`, ‏Codex פתח אותו בהנחייתה) | בקשת ביקורת ל-`greenlivnat` |

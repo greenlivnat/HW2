@@ -33,7 +33,23 @@ for key in sorted(entries):
                                      headers={"User-Agent": "book-citation-audit/1.0"})
         msg = json.load(urllib.request.urlopen(req, timeout=30))["message"]
     except Exception as ex:
-        rows.append((key, "CROSSREF ERROR", doi, str(ex)[:60])); continue
+        # arXiv (10.48550) and UCI (10.24432) DOIs are registered with DataCite, not Crossref
+        try:
+            req = urllib.request.Request(f"https://api.datacite.org/dois/{doi}",
+                                         headers={"User-Agent": "book-citation-audit/1.0"})
+            a = json.load(urllib.request.urlopen(req, timeout=30))["data"]["attributes"]
+        except Exception as ex2:
+            rows.append((key, "NOT FOUND (Crossref, DataCite)", doi, f"{str(ex)[:40]} / {str(ex2)[:40]}")); continue
+        dtitle, dyear = a["titles"][0]["title"], a.get("publicationYear")
+        dfam = norm((a.get("creators") or [{}])[0].get("familyName") or (a.get("creators") or [{}])[0].get("name", ""))
+        btitle, byear = norm(e.get("title")), e.get("year", "")[:4]
+        bauth = norm(e.get("author", "").split(" and ")[0].split(",")[0])
+        t_ok = btitle[:30] in norm(dtitle) or norm(dtitle)[:30] in btitle
+        a_ok = (not dfam) or dfam.split()[-1] in bauth or bauth in dfam
+        y_note = "" if str(dyear) == byear else f" (year bib={byear}, DataCite={dyear}: arXiv year vs. venue year)"
+        rows.append((key, "OK (DataCite)" if t_ok and a_ok else "CHECK (DataCite)", doi,
+                     ("" if t_ok and a_ok else f"title_ok={t_ok} author_ok={a_ok} | {dtitle[:60]}") + y_note))
+        time.sleep(0.3); continue
     ctitle = (msg.get("title") or [""])[0]
     cyear = None
     for k in ("published-print", "published-online", "issued"):

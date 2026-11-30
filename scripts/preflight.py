@@ -36,7 +36,7 @@ def run(cmd, **kw):
 
 def main():
     v = sys.version_info
-    check(v >= (3, 10), "Python >= 3.10", sys.version.split()[0],
+    check(v >= (3, 11), "Python >= 3.11", sys.version.split()[0],
           "install Python 3.11+ (the project was built with 3.13.2); on Windows call `python`, not `py`")
     for mod in ("matplotlib", "sklearn", "numpy"):
         try:

@@ -1,8 +1,8 @@
-# דוח qa-super (2026-11-20 14:49)
+# דוח qa-super (2026-11-30 20:00)
 
 > נוצר על ידי `python scripts/qa.py super`. כל שורה היא בדיקה דטרמיניסטית.
 
-**PASS 92 · WARN 0 · FAIL 0**
+**PASS 102 · WARN 0 · FAIL 0**
 
 | Skill | מצב | בדיקה | פירוט |
 |---|---|---|---|
@@ -11,7 +11,10 @@
 | qa-BiDi | PASS | no raw tcolorbox outside the class wrappers (IR-11) |  |
 | qa-BiDi | PASS | content boxes unbreakable (IR-09) |  |
 | qa-BiDi | PASS | no breakable content boxes (IR-09, IR-15) | none |
-| qa-BiDi | PASS | Hebrew text extractable from PDF (page 9) | 2507 Hebrew chars |
+| qa-BiDi | PASS | inline math never split across RTL lines (D-m5b-03) | \binoppenalty, \relpenalty = 10000 |
+| qa-BiDi | PASS | no Hebrew inside the English IEEE bibliography (D-m5b-06) |  |
+| qa-BiDi | PASS | English quotation ending in punctuation is wrapped in [LTR:] (CR-04) |  |
+| qa-BiDi | PASS | Hebrew text extractable from PDF (page 9) | 2377 Hebrew chars |
 | qa-table | PASS | table numbers in order of appearance | chapter_05.txt: 2 tables |
 | qa-table | PASS | constant column count | chapter_05.txt: [4] |
 | qa-table | PASS | constant column count | chapter_05.txt: [3] |
@@ -20,17 +23,20 @@
 | qa-code | PASS | compiles | generate_chart.py |
 | qa-code | PASS | compiles | make_figures.py |
 | qa-code | PASS | compiles | build.py |
+| qa-code | PASS | compiles | contact_sheet.py |
 | qa-code | PASS | compiles | layout.py |
 | qa-code | PASS | compiles | make_bib.py |
+| qa-code | PASS | compiles | preflight.py |
 | qa-code | PASS | compiles | qa.py |
 | qa-code | PASS | compiles | screenshots.py |
+| qa-code | PASS | compiles | test_codex_regressions.py |
+| qa-code | PASS | compiles | test_m8_regressions.py |
 | qa-code | PASS | compiles | txt2tex.py |
 | qa-code | PASS | fixed random seed | 42 |
 | qa-code | PASS | scaler fitted on training split only (no leakage) |  |
 | qa-code | PASS | model never fitted on the test split |  |
-| qa-code | PASS | summary JSON consistent with CSV | 40 epochs |
+| qa-code | PASS | CSV epoch order, final/best scores, loss and gaps agree with summary | 40 epochs |
 | qa-code | PASS | figure 5.1 newer than its CSV |  |
-| qa-code | PASS | experiment reproducible (re-run, byte-identical CSV) |  |
 | qa-img | PASS | figure asset exists | נ.1 -> latex/figures/figA_1.tex |
 | qa-img | PASS | figure asset exists | נ.2 -> assets/charts/figA_2_scores.pdf |
 | qa-img | PASS | figure asset exists | 1.1 -> latex/figures/fig1_1.tex |
@@ -55,9 +61,13 @@
 | qa-typeset | PASS | no missing glyphs |  |
 | qa-typeset | PASS | no text beyond the margins (overfull > 5pt) | 0 overfull, 0 > 5pt, max 0.0pt |
 | qa-typeset | PASS | PDF author metadata set | ליאת קפהזידר ולבנת בנסון |
-| qa-typeset | PASS | printed page numbers equal PDF page numbers | 43 pages |
+| qa-typeset | PASS | printed page numbers equal PDF page numbers | 45 pages |
 | qa-typeset | PASS | no raw TeX markup in the PDF text |  |
-| qa-typeset | PASS | at least 25 pages | 43 pages |
+| qa-typeset | PASS | no URL broken right after its scheme (D-m5b-06) |  |
+| qa-typeset | PASS | in-text citations tied to the previous word (no widow "[36].") |  |
+| qa-typeset | PASS | no Hebrew inside \nolinkurl paths (F-01) |  |
+| qa-typeset | PASS | TXT paragraph breaks kept in generated TeX (F-10) |  |
+| qa-typeset | PASS | at least 25 pages | 45 pages |
 | qa-typeset | PASS | no placeholders in TXT sources |  |
 | qa-typeset | PASS | no placeholders in generated TeX |  |
 | qa-typeset | PASS | TOC lists abstract, 7 chapters, appendix and references | 10 chapter entries |
@@ -95,6 +105,6 @@
 | qa-infra | PASS | main.tex element | \printbibliography |
 | qa-infra | PASS | main.tex element | \makecover |
 | qa-infra | PASS | latexmk uses LuaLaTeX |  |
-| qa-cls-version | PASS | ProvidesClass = \aibook@version = latest CHANGELOG | 1.2.0 / 1.2.0 / 1.2.0 |
+| qa-cls-version | PASS | ProvidesClass = \aibook@version = latest CHANGELOG | 1.3.0 / 1.3.0 / 1.3.0 |
 | qa-cls-version | PASS | ProvidesClass date = latest CHANGELOG date |  |
-| qa-cls-version | PASS | compiled with this class version | v1.2.0 in main.log |
+| qa-cls-version | PASS | compiled with this class version | v1.3.0 in main.log |

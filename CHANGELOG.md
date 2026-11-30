@@ -23,14 +23,14 @@
 
 ### נוסף
 - שילוב הטלאי של ליאת כלשונו (`58fa427`), ובדיקות הרגרסיה שלה.
-- בדיקות QA: ‏3 ב-qa-BiDi ו-2 ב-qa-typeset, כולן נבדקו מול v1.0 (IR-26). ‏`scripts/test_m8_regressions.py` (9 בדיקות).
+- בדיקות QA: ‏3 ב-qa-BiDi ו-4 ב-qa-typeset, וכולן נבדקו מול v1.0 (IR-26). ‏`scripts/test_m8_regressions.py` (14 בדיקות).
 - `scripts/preflight.py` (בדיקת סביבה עם הידור אמיתי), `scripts/contact_sheet.py`, ‏`scripts/audit/cite_audit.py`.
 - נספח: סעיף נ.8, "מבקרת שנייה, מחשב אחר".
 - `docs/COLLABORATION.md`, ‏`docs/FINAL_REQUIREMENTS_AUDIT.md`, ‏`docs/FINAL_INDEPENDENT_REVIEW.md`, ‏`docs/FINAL_SUBMISSION_AUDIT.md`, ‏IR-24 עד IR-28, ‏`prompts/19_final_academic_remediation.txt`, ‏`.gitattributes`.
 - `screenshots/v1.0/`: צילומי v1.0 נשמרו להשוואה.
 
 ### תוצאות
-- 44 עמודים (43 ב-v1.0; שתי רשומות חדשות בביבליוגרפיה וסעיף בנספח). ‏qa-super ‏100/0/0, ‏unittest 14/14, ‏CSV הניסוי זהה בית אחר בית, ‏66 מפתחות ציטוט מוגדרים.
+- 45 עמודים (43 ב-v1.0). הסיבות: שתי רשומות חדשות בביבליוגרפיה, סעיף בנספח, ופסקאות שנפרדו מחדש (IR-29). ‏qa-super ‏102/0/0, ‏unittest 19/19, ‏CSV הניסוי זהה בית אחר בית, ‏66 מפתחות ציטוט מוגדרים.
 
 ## [v1.0] (2026-11-20): גרסת ההגשה הסופית (M7)
 - **אישור:** הספר אושר להגשה אחרי ביקורת חיצונית סופית של v0.95 ב-ChatGPT, ובאישור המחברות (`prompts/14_m7_final_submission.txt`).
@@ -104,7 +104,10 @@ M3:
 - `32317ba`: מחקר מקורות מאומת לכל הפרקים (M2), ו-PRD ו-OUTLINE בגרסה 1.2.
 
 
-## Unreleased ? v1.0.1 source candidate
+## היסטוריה: הערות הביקורת של ליאת (2026-11-27, נשמרו כלשונן)
+> המצב שמתואר כאן קדם ל-v1.0.1. הוא עודכן בסעיף [v1.0.1] בראש הקובץ: ה-PDF נבנה, וה-commits נוצרו.
+
+### Unreleased — v1.0.1 source candidate
 
 - Corrected study units and scope, causal masking, feed-forward and ReLU descriptions, and the distinction between generalization error and gap.
 - Added explicit LTR spans to the chapter converter and corrected the Turing example.
@@ -115,6 +118,6 @@ M3:
 Final verification now includes a byte-identical isolated experiment rerun and independent review of regenerated chart values. PDF and commit blockers are still open.
 
 
-## Unreleased independent review documentation
+### Unreleased independent review documentation
 
 Preserved the original v1.0 publication. Archived the source-verified proposals and regression tests separately, completed the independent review and collaboration evidence, and prepared the documentation-only PR. The previous source-candidate notes above are historical.

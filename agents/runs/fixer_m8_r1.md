@@ -42,3 +42,34 @@ The Orchestrator here, same round, same file only (chapters/appendix.txt). A new
 - **תחום:** השתנה רק `chapters/appendix.txt`. **עבר.**
 - **אימות:** אחרי הבנייה החוזרת בדיקת הרגרסיה CR-04 עוברת. התוצאה בשורת qa-super ב-STATUS ובדוח הסופי.
 - **משמעות:** זו הפעם הראשונה שבדיקת רגרסיה של M8 תפסה ליקוי חדש לפני שהגיע ל-PDF: טקסט חדש חזר על הדפוס של CR-04.
+
+
+## סבב 2 (אחרי הביקורת הסופית, F-09), ועדכון נוסף. אותו סוכן, דרך SendMessage
+הודעה 1:
+```
+The Orchestrator here, fixer M8 round 2, same file only (chapters/appendix.txt). Defect source: docs/FINAL_INDEPENDENT_REVIEW.md finding F-09, confirmed by qa-BiDi: `FAIL ... English quotation ending in punctuation is wrapped in [LTR:] (CR-04) :: appendix.txt:76 "https:"`. In the PDF the quoted "https:" displays as ":https" in the RTL line. Fix: on line 76 replace `"https:"` with `[LTR:"https:"]`, the same markup as line 70. Change nothing else; check the whole file for any other quoted Latin text ending in ? ! . or : and wrap it the same way. Reply with a before/after table.
+```
+פלט גולמי:
+| שורה | לפני | אחרי |
+|---|---|---|
+| chapters/appendix.txt:76 | אחרי "https:", | אחרי [LTR:"https:"], |
+
+בדקתי את כל הקובץ וחיפשתי טקסט לטיני במירכאות שמסתיים ב-? ! . או :. נמצאו רק שני מקרים: שורה 70, שכבר עטופה ב-[LTR:], ושורה 76, שתוקנה עכשיו. לא היו ציטוטים נוספים לעטיפה, ושום דבר אחר לא שונה.
+
+קובץ ששונה: C:iu01\HW2i_book_starter\chaptersppendix.txt
+
+הודעה 2 (נוסף IR-29):
+```
+The Orchestrator here, same file only (chapters/appendix.txt). A new incident IR-29 was added to docs/INCIDENTS.md (now 29 records, IR-01..IR-29). Update "שמונה כיום 28 רשומות" -> "שמונה כיום 29 רשומות" and in "## מקורות לנספח" "(IR-01 עד IR-28)" -> "(IR-01 עד IR-29)". Change nothing else. Reply with before/after.
+```
+פלט גולמי:
+| שורה | לפני | אחרי |
+|---|---|---|
+| 44 | 28 רשומות | 29 רשומות |
+| 115 | IR-01 עד IR-28 | IR-01 עד IR-29 |
+
+לא שיניתי שום דבר אחר. הקובץ היחיד ששונה: C:iu01\HW2i_book_starter\chaptersppendix.txt
+
+שימוש מצטבר (לפי הודעות הסיום): 14,542 טוקנים.
+
+**שער:** השתנה רק `chapters/appendix.txt`. ‏qa-BiDi עבר, כולל הבדיקה שהורחבה לסימן ":". **עבר.**

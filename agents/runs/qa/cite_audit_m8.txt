@@ -25,23 +25,23 @@ S-ch03-02 | no DOI |  |
 S-ch03-03 | OK | 10.1037/h0042519 | 
 S-ch03-04 | OK | 10.1007/BF02478259 | 
 S-ch03-05 | OK | 10.1007/3-540-49430-8_2 | 
-S-ch04-01 | CROSSREF ERROR | 10.48550/arXiv.1706.03762 | HTTP Error 404: Not Found
+S-ch04-01 | OK (DataCite) | 10.48550/arXiv.1706.03762 | 
 S-ch04-02 | OK | 10.18653/v1/P16-1162 | 
-S-ch04-03 | CROSSREF ERROR | 10.48550/arXiv.1904.09751 | HTTP Error 404: Not Found
+S-ch04-03 | OK (DataCite) | 10.48550/arXiv.1904.09751 |  (year bib=2020, DataCite=2019: arXiv year vs. venue year)
 S-ch04-04 | no DOI |  | 
-S-ch04-05 | CROSSREF ERROR | 10.48550/arXiv.1301.3781 | HTTP Error 404: Not Found
+S-ch04-05 | OK (DataCite) | 10.48550/arXiv.1301.3781 | 
 S-ch04-06 | no DOI |  | 
 S-ch04-07 | no DOI |  | 
-S-ch04-08 | CROSSREF ERROR | 10.48550/arXiv.2005.14165 | HTTP Error 404: Not Found
+S-ch04-08 | OK (DataCite) | 10.48550/arXiv.2005.14165 | 
 S-ch05-01 | no DOI |  | 
 S-ch05-02 | no DOI |  | 
 S-ch05-04 | no DOI |  | 
-S-ch05-05 | CROSSREF ERROR | 10.24432/C50P49 | HTTP Error 404: Not Found
+S-ch05-05 | OK (DataCite) | 10.24432/C50P49 | 
 S-ch05-06 | no DOI |  | 
 S-ch05-07 | no DOI |  | 
 S-ch05-08 | no DOI |  | 
 S-ch05-09 | no DOI |  | 
-S-ch05-10 | CROSSREF ERROR | 10.48550/arXiv.1611.03530 | HTTP Error 404: Not Found
+S-ch05-10 | OK (DataCite) | 10.48550/arXiv.1611.03530 |  (year bib=2017, DataCite=2016: arXiv year vs. venue year)
 S-ch05-11 | OK | 10.1016/j.ipm.2009.03.002 | 
 S-ch05-12 | no DOI |  | 
 S-ch05-13 | no DOI |  | 
@@ -69,4 +69,4 @@ S-ch07-09 | no DOI |  |
 S-ch07-10 | OK | 10.1073/pnas.2422633122 | 
 S-ch07-13 | OK | 10.1038/s41598-025-97652-6 | 
 S-ch07-14 | OK | 10.2139/ssrn.4573321 | 
-SUMMARY: {'CHECK': 1, 'no DOI': 44, 'CROSSREF ERROR': 6, 'OK': 17}
+SUMMARY: {'OK (DataCite)': 6, 'no DOI': 44, 'OK': 17, 'CHECK': 1}

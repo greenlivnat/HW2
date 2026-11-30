@@ -18,8 +18,8 @@
 | W2 research-agent: אימות CR-01, CR-02, CR-03, CR-05 (סתירות בין הטלאי לרשומות המקורות), ביקורת מספרים בפרק 7 | ✅ שתי הצעות אושרו, בשתיים תוקן הייחוס; S-ch05-14, ‏S-ch07-14, ‏S-ch07-15 | `agents/runs/research_m8_r1.md` |
 | W3 writer-agent: תיקון הטקסט לפי W2; r2: הנספח (D13); fixer r1: ‏`[LTR:]` בנספח, שנתפס ב-QA | ✅ | `agents/runs/{writer_m8_r1,writer_m8_r2,fixer_m8_r1}.md` |
 | W4 עימוד וכלים: נוסחאות ארוכות (D-m5b-03), ‏URL ב-[60] (D-m5b-06), ביקורת חזותית מלאה | ✅ ‏CLS 1.3.0, ‏make_bib, ממיר; גיליונות קשר | commit `ed8d59d` |
-| W5 בנייה, QA, רגרסיה, שחזור | ✅ 44 עמ', ‏qa-super 100/0/0, ‏unittest 14/14, ‏CSV זהה בית אחר בית, ‏preflight; פרטיות: אין סודות ואין מיילים בקבצים, ו-16 צילומים נבדקו | `agents/runs/qa/` |
-| W6 ביקורת עצמאית (reviewer-agent אחד) וסבב תיקון אחד לכל היותר | ⏳ | `docs/FINAL_INDEPENDENT_REVIEW.md` |
+| W5 בנייה, QA, רגרסיה, שחזור | ✅ 45 עמ', ‏qa-super 102/0/0, ‏unittest 19/19, ‏CSV זהה בית אחר בית, ‏preflight; פרטיות: אין סודות ואין מיילים בקבצים, ו-16 צילומים נבדקו | `agents/runs/qa/` |
+| W6 ביקורת עצמאית (reviewer-agent אחד) וסבב תיקון אחד לכל היותר | r1: ‏82, ‏REVISE (5 MEDIUM) ← תיקונים ← r2 ⏳ | `docs/FINAL_INDEPENDENT_REVIEW.md` |
 | W7 תיעוד: README, ‏COLLABORATION, ‏FINAL_REQUIREMENTS_AUDIT, ‏CHANGELOG, ‏PRD 1.7, ‏PLAN, ‏TODO, ‏PROMPT_HISTORY 019, ‏IR-24 עד IR-28 | ✅ (FINAL_SUBMISSION_AUDIT אחרי W6) | |
 | W8 החלטת GO/NO-GO; ‏`releases/book_v1.0.1.pdf` רק אחרי כל השערים; merge, תגית ו-Release רק באישור | ⏳ | |
 

@@ -89,11 +89,18 @@ def inline(s):
                       + ",".join(CITE_ALL.findall(m.group(0))) + "}", s)
     # project-document references used by the appendix, e.g. [docs/PROMPT_HISTORY.md, רשומה 002]
     # paths go into \nolinkurl so that long paths can break at "/" (overfull box, IR-13)
+    # Several paths may be joined by ";" with Hebrew words between them ("a.txt עד b.txt"): only
+    # ASCII path tokens go into \nolinkurl; Hebrew stays prose (M8, F-01: v1.0.1 candidate printed
+    # "דע" reversed inside the monospace path on page 39).
     def _projref(m):
-        parts = m.group(1).split(",", 1)
-        path = parts[0].strip().replace(r"\_", "_")
-        rest = ("," + parts[1]) if len(parts) > 1 else ""
-        return r"\projref{\nolinkurl{" + path + "}" + rest + "}"
+        segs = []
+        for seg in m.group(1).split(";"):
+            head, sep, rest = seg.strip().partition(",")
+            words = [r"\nolinkurl{" + w.replace(r"\_", "_") + "}"
+                     if re.fullmatch(r"[A-Za-z0-9_./\\-]+", w) and re.search(r"[/.]", w) else w
+                     for w in head.split()]
+            segs.append(" ".join(words) + ("," + rest if sep else ""))
+        return r"\projref{" + "; ".join(segs) + "}"
     s = re.sub(r"\[((?:docs|agents|chapters|python|prompts|scripts|latex|\.claude)/[^\]]*)\]", _projref, s)
     s = re.sub(r"(איור|טבלה)\s+(\d|נ)\.(\d+)",
                lambda m: f"{m[1]}~\\ref{{{'fig' if m[1] == 'איור' else 'tab'}:{label_id(m[2])}.{m[3]}}}", s)
@@ -166,7 +173,9 @@ def convert(lines, kind):
     def flush():
         nonlocal para
         if para:
-            out.append(inline(" ".join(para)) + "\n")
+            # a blank line ends the paragraph in LaTeX; with a single "\n" every TXT paragraph of a
+            # section was merged into one, in all versions up to v1.0.1rc (M8, F-10, IR-29)
+            out.append(inline(" ".join(para)) + "\n\n")
             para = []
 
     def close_list():

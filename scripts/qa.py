@@ -85,7 +85,7 @@ def qa_bidi():
     bare = []
     for p in txt_units():
         for n, line in enumerate(body(p).splitlines(), 1):
-            for m in re.finditer(r'"[A-Za-z][^"֐-׿]*[?!.]"', line):
+            for m in re.finditer(r'"[A-Za-z][^"֐-׿]*[?!.:]"', line):
                 if not line[:m.start()].endswith("[LTR:"):
                     bare.append(f"{p.name}:{n} {m[0][:30]}")
     (r.ok if not bare else r.fail)("English quotation ending in punctuation is wrapped in [LTR:] (CR-04)", "; ".join(bare[:3]))
@@ -281,6 +281,19 @@ def qa_typeset():
              for n, l in enumerate(f.read_text(encoding="utf-8").splitlines(), 1)
              if " \\cite{" in l and not l.startswith("\\figurenote")]
     (r.ok if not loose else r.fail)("in-text citations tied to the previous word (no widow \"[36].\")", ", ".join(loose[:5]))
+    # M8 review r1: Hebrew inside a monospace path prints reversed (F-01); TXT paragraphs must stay
+    # paragraphs: two consecutive prose lines in generated TeX are merged by LaTeX (F-10, IR-29)
+    gen = sorted((ROOT / "latex" / "chapters").glob("*.tex"))
+    heb_url = [f"{f.name}: {m[0][:30]}" for f in gen
+               for m in re.finditer(r"\\nolinkurl\{[^}]*[\u0590-\u05FF][^}]*\}", f.read_text(encoding="utf-8"))]
+    (r.ok if not heb_url else r.fail)("no Hebrew inside \\nolinkurl paths (F-01)", "; ".join(heb_url[:3]))
+    merged = []
+    for f in gen:
+        ls = f.read_text(encoding="utf-8").splitlines()
+        merged += [f"{f.name}:{n}" for n in range(1, len(ls))
+                   if all(re.match(r"[\u0590-\u05FF$\"(]", x) and " & " not in x   # table rows are not prose
+                          for x in (ls[n - 1], ls[n]))]
+    (r.ok if not merged else r.fail)("TXT paragraph breaks kept in generated TeX (F-10)", ", ".join(merged[:5]))
     (r.ok if pages >= MIN_PAGES else r.fail)(f"at least {MIN_PAGES} pages", f"{pages} pages")
     ph = [p.name for p in txt_units() if re.search(r"\[ממתין", body(p))]
     (r.ok if not ph else r.fail)("no placeholders in TXT sources", ", ".join(ph))
