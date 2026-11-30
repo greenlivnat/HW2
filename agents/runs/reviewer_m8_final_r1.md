@@ -10,7 +10,7 @@
 
 ## הפרומפט המלא שנשלח
 ```
-You are invoked by the Orchestrator as the single independent final reviewer (Detector mode). Your full task (in Hebrew) is in agents/runs/tasks/reviewer_m8_final_r1_prompt.txt in the project root C:iu01\HW2i_book_starter. Read it and follow it exactly: verify the PDF and the code yourself rather than trusting earlier reports, write only the two output files it names, and end both with the VERDICT line.
+You are invoked by the Orchestrator as the single independent final reviewer (Detector mode). Your full task (in Hebrew) is in agents/runs/tasks/reviewer_m8_final_r1_prompt.txt in the project root C:\biu01\HW2\ai_book_starter. Read it and follow it exactly: verify the PDF and the code yourself rather than trusting earlier reports, write only the two output files it names, and end both with the VERDICT line.
 ```
 קובץ המשימה (`agents/runs/tasks/reviewer_m8_final_r1_prompt.txt`) נשמר כלשונו.
 
