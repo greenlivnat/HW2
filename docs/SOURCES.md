@@ -4,6 +4,8 @@
 >
 > **עדכון M5B, סבב 1 (2026-11-19):** נוספו S-ch03-05, ‏S-ch05-12 ו-S-ch05-13, ועודכנו S-ch03-01, ‏S-ch05-02, ‏S-ch05-08 ו-S-ch05-10 (ציטוטים מילוליים על tanh ועל שגיאת הכללה מול פער הכללה). בהרצה הזו המקורות אוחזרו בפועל, והפירוט המלא נמצא בקבצי הפרקים.
 >
+> **עדכון M8, סבב 1 (2026-11-30, ביקורת Codex של ליאת):** נוספו S-ch05-14 (Shalev-Shwartz & Ben-David 2014, הגדרת generalization error כשגיאה האמיתית), ‏S-ch07-14 (נייר העבודה של Dell'Acqua et al., שבו ה-19 הוא נקודות אחוז) ו-S-ch07-15 (דף סיכום של HBS AI Institute). עודכנו S-ch03-01 (טענה 10א), S-ch04-01 (טענה 6, מסכת המפענח כוללת את המיקום הנוכחי), S-ch05 (סעיף "מה מותר ומה אסור", עדכון M8), S-ch07-04 ו-S-ch07-10. המקורות אוחזרו בפועל, והפירוט המלא נמצא בקבצי הפרקים.
+>
 > **מטרה:** זה האינדקס המאוחד של כל המקורות המאומתים לשבעת פרקי הספר, והוא הקובץ שה-Writer קורא. הוא נבנה מתוך שבעת הקבצים לפי פרק בלבד. בהרצה הזו לא אוחזרו מקורות מחדש, ולא נוסף אף פרט שאינו מופיע בקבצי הפרקים.
 >
 > **הצהרה מחייבת:** הרשומה המלאה של כל מזהה נמצאת ב-`docs/sources/chapter_XX.md`, כולל כל השדות הביבליוגרפיים, הטענות הנתמכות עם מיקום (סעיף, עמוד, טבלה, משוואה), הדוגמאות, הנוסחאות והנתונים, רעיונות ההמחשה, הפערים ויומן האחזורים. קבצי הפרקים הם חלק מבסיס המקורות המאומת. **כל טענה בספר חייבת להיבדק מול הרשומה המלאה בקובץ הפרק לפני שמשתמשים בה.** אם יש סתירה בין הקובץ הזה לקובץ פרק, קובץ הפרק קובע.
@@ -152,6 +154,7 @@
 | S-ch05-11 | Sokolova, Lapalme (2009). A systematic analysis of performance measures for classification tasks. IP&M 45(4) | מאמר בכתב עת שפיט | מטא-דאטה בלבד | גבוהה (ביבליוגרפית) | מטא-דאטה בלבד | לכל היותר "קריאה נוספת" |
 | S-ch05-12 | Hardt, Recht (2022). Patterns, Predictions, and Actions. Princeton University Press. פרק 6 "Generalization" (M5B) | ספר לימוד אקדמי (אתר רשמי, CC BY-NC-ND 4.0) | טקסט מלא (סעיף Generalization gap) | גבוהה | שמיש | risk מול empirical risk (training error); הגדרת generalization gap: ‏Δ_gen(f) = R[f] − R_S[f]; "sometimes also called generalization error"; ‏R[f] = R_S[f] + Δ_gen(f) |
 | S-ch05-13 | Hardt, Recht (2022). Patterns, Predictions, and Actions. פרק 8 "Datasets" (M5B) | ספר לימוד אקדמי (אתר רשמי) | טקסט מלא (נקרא בשאלות ממוקדות) | גבוהה | שמיש | שגיאה על מדגם טרי היא "unbiased estimate of the risk"; אימון, ולידציה ובדיקה; holdout; קבוצת בדיקה "בכספת"; שימוש חוזר מוביל להערכת חסר |
+| S-ch05-14 | Shalev-Shwartz, Ben-David (2014). Understanding Machine Learning: From Theory to Algorithms. Cambridge UP (M8) | ספר לימוד אקדמי (עותק רשמי באתר המחבר, לשימוש אישי) | טקסט מלא (סעיפים 2.1–2.3.1) | גבוהה | שמיש | "generalization error, the risk, or the true error of h" כשמות נרדפים (סעיף 2.1); training error / empirical risk (סעיף 2.2); overfitting (סעיף 2.2.1). ציטוט לפי מספר סעיף |
 
 **פערים עיקריים (מקוצר מקובץ הפרק):**
 1. אין מקור לנוסחת error rate. מציגים אותה כגזירה: 1 פחות הדיוק.
@@ -161,6 +164,7 @@
 5. טבלה 2 בנספח של Zhang et al. לא נקראה.
 6. ROC ו-AUC לא נחקרו.
 7. (M5B) אין מקור מאומת להגדרה "generalization error = השגיאה הצפויה על נתונים חדשים". המקורות שנבדקו משתמשים במונח לפער, ו-S-ch05-12 קורא לשגיאה הצפויה risk. DOI ו-ISBN של Hardt & Recht לא אומתו. ראו בקובץ הפרק את הסעיף "מה מותר ומה אסור לטעון על שגיאת הכללה".
+   - **(M8, 2026-11-30) נסגר:** S-ch05-14, סעיף 2.1, מגדיר זאת במפורש. את ההגדרה מייחסים ל-S-ch05-14, ולא ל-S-ch05-12 או ל-S-ch05-13. ניסוח עקבי של ארבעת המרכיבים: בקובץ הפרק, "עדכון M8".
 
 ### 3.6 פרק 6: מה AI יודע, ומה לא (`docs/sources/chapter_06.md`)
 
@@ -208,6 +212,10 @@
 | S-ch07-11 | Correction for Bastani et al. (2025). PNAS 122(34) | הודעת תיקון | מטא-דאטה בלבד | גבוהה (ביבליוגרפית) | מטא-דאטה בלבד | עצם קיום התיקון. מה תוקן לא ידוע |
 | S-ch07-12 | Bastani et al. (2024). Generative AI Can Harm Learning. SSRN | נייר עבודה (לא שפוט) | מטא-דאטה בלבד | בינונית | **לא לשימוש** | תיעוד של הבדל הגרסאות בלבד. אין להשתמש בנתונים מהגרסה הזו |
 | S-ch07-13 | Kestin, Miller, Klales, Milbourne, Ponti (2025). AI tutoring outperforms in-class active learning... Scientific Reports 15 | מאמר בכתב עת שפיט (RCT, crossover) | טקסט מלא (PMC, נקרא בשאלות ממוקדות) | גבוהה-בינונית | שמיש (רק הציטוטים שאומתו) | 194 סטודנטים; רווח למידה חציוני "over double"; גודל אפקט 0.73–1.3 SD; חציון 49 דקות; מגבלות |
+| S-ch07-14 | Dell'Acqua et al. (2023). Navigating the Jagged Technological Frontier... HBS Working Paper 24-013 / SSRN 4573321 (M8) | נייר עבודה (לא שפוט) | טקסט מלא (עמודי PDF‏ 1–6, 16–20; עותק מוסדי ב-MIT Sloan) | בינונית-גבוהה | שמיש (בציון שזו גרסת נייר עבודה) | משימה אחת מחוץ לגבול; 84.5% נכונים בביקורת מול 60% ו-70% בקבוצות ה-AI; "19 percentage points" (תקציר וסעיף 3.2); רגרסיה: 24 ו-13 נקודות |
+| S-ch07-15 | HBS AI Institute (2026). Back to the Beginnings of AI at Work (M8) | דף סיכום מוסדי (משני) | טקסט מלא (הדף) | בינונית | שמיש (כחיזוק משני בלבד) | "the task outside the frontier (the brand strategy case)"; 84.5%, ‏70.6%, ‏60%; אין "19%" ואין "percentage points" |
+
+**(M8) הכרעה על ה-19 של Dell'Acqua:** בנייר העבודה (S-ch07-14) ה-19 הוא במפורש הפרש מוחלט בנקודות אחוז. בתקציר השפוט (S-ch07-04) כתוב "19% less likely". גוף הגרסה השפוטה ו"סעיף 5.2" לא אומתו. "נקודות אחוז" מותר רק בייחוס ל-S-ch07-14. ראו "מה מותר ומה אסור (M8)" ב-chapter_07.md.
 
 **פערים עיקריים (מקוצר מקובץ הפרק):**
 1. נושא ההשפעה על למידה נסגר בסבב 2, עם מגבלות: שני מחקרים קטנים, ואין מחקר רחב על סטודנטים. מקור של OECD לא נבדק.
@@ -215,7 +223,7 @@
 3. גרסאות מוקדמות (SSRN, Research Square) אומתו כמטא-דאטה בלבד. אין להשתמש בנתונים מהן.
 4. S-ch07-10 ו-S-ch07-13 נקראו בשאלות ממוקדות, ולא ברצף. פרטים אחרים לא נבדקו.
 5. גיל המינימום בהנחיות UNESCO לא אומת.
-6. נייר העבודה של Dell'Acqua et al. (HBS 2023) לא אומת.
+6. נייר העבודה של Dell'Acqua et al. (HBS 2023) לא אומת. **(M8, 2026-11-30) עודכן:** אומת בטקסט מלא כ-S-ch07-14. הטקסט המלא של הגרסה השפוטה עדיין לא אומת (403).
 7. נוסח ה-Official Journal של ה-AI Act ותאריך הפרסום בו (12 ביולי 2024) לא אומתו.
 8. תחזיות לשוק העבודה לא נבדקו. אין להביא מספרים.
 9. אין מחקר אמפירי על automation bias, רק המושג המשפטי. **ראו הצלבה X2.**
@@ -240,10 +248,11 @@
 | 11 | תוכן Bender et al. | chapter_06, S-ch06-09 |
 | 12 | השורה החריגה ב-Carlini, עמ' 2640 ("Somwhere says...") | chapter_06, S-ch06-08 |
 | 13 | מסקנות חלק 3 של דוח ה-Copyright Office; שיעורי הזיה; כיול של מודלי שפה גדולים כעובדה | chapter_06 |
-| 14 | נתוני SSRN (S-ch07-12); נתוני נייר העבודה של HBS (Dell'Acqua); הניסוח "more than twice as much" מ-preprint של Research Square | chapter_07 |
+| 14 | נתוני SSRN (S-ch07-12); נתוני נייר העבודה של HBS (Dell'Acqua); הניסוח "more than twice as much" מ-preprint של Research Square. **(M8) עודכן:** נתוני נייר העבודה של Dell'Acqua מותרים עכשיו בייחוס ל-S-ch07-14 בלבד. אסור לייחס "נקודות אחוז" או "סעיף 5.2" ל-S-ch07-04 | chapter_07 |
 | 15 | גיל ספציפי בהנחיות UNESCO; תחזיות משרות; ה-34% שלא מנייר העבודה של NBER | chapter_07 |
 | 16 | (M5B) ש-tanh "תמיד" עדיפה באופן כללי, או שהיא ברירת המחדל כיום; ייחוס "always" ל-LeCun et al. (הניסוח שם: "often"); ש-tanh פותרת את בעיית הרוויה | chapter_03, S-ch03-01, S-ch03-05 |
 | 17 | (M5B) "שגיאת הכללה" כהפרש אימון-בדיקה בלי לציין את המינוח המקביל "פער הכללה"; ייחוס ל-Hardt & Recht של "generalization error = השגיאה הצפויה"; ששגיאת הבדיקה **שווה** לשגיאה על נתונים חדשים (היא אומדן) | chapter_05, S-ch05-10, S-ch05-12, S-ch05-13 |
+| 18 | (M8) מסכת המפענח "רק למיקומים שלפניו" (בלי המיקום הנוכחי); ייחוס תיאור המסכה ל-S-ch04-04 | chapter_04, S-ch04-01 טענה 6 |
 
 ---
 
@@ -315,7 +324,7 @@
 
 ## 5. טיוטת ביבליוגרפיה מאוחדת
 
-> רשומה אחת לכל עבודה, לפי סדר אלפביתי. גרסאות של אותה עבודה מופיעות כתת-פריטים, והגרסה המומלצת לציטוט מסומנת. הפרטים, ה-DOI וה-URL הועתקו מקבצי הפרקים כפי שנרשמו. סה"כ 57 רשומות, שמכסות 73 מזהים. **עדכון M5B:** נוספו 2 רשומות (20א, 26א) שמכסות 3 מזהים חדשים (S-ch03-05, S-ch05-12, S-ch05-13). סה"כ 59 רשומות ו-76 מזהים.
+> רשומה אחת לכל עבודה, לפי סדר אלפביתי. גרסאות של אותה עבודה מופיעות כתת-פריטים, והגרסה המומלצת לציטוט מסומנת. הפרטים, ה-DOI וה-URL הועתקו מקבצי הפרקים כפי שנרשמו. סה"כ 57 רשומות, שמכסות 73 מזהים. **עדכון M5B:** נוספו 2 רשומות (20א, 26א) שמכסות 3 מזהים חדשים (S-ch03-05, S-ch05-12, S-ch05-13). סה"כ 59 רשומות ו-76 מזהים. **עדכון M8:** נוספו 2 רשומות (20ב, 49א) ותת-פריט אחד (ברשומה 9), שמכסים 3 מזהים חדשים (S-ch05-14, S-ch07-14, S-ch07-15). סה"כ 61 רשומות ו-79 מזהים.
 
 1. Alpaydin, E., & Kaynak, C. (1998). *Optical Recognition of Handwritten Digits* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C50P49. **מזהה:** S-ch05-05
 2. Amershi, S., Weld, D., Vorvoreanu, M., Fourney, A., Nushi, B., Collisson, P., Suh, J., Iqbal, S., Bennett, P. N., Inkpen, K., Teevan, J., Kikin-Gil, R., & Horvitz, E. (2019). Guidelines for Human-AI Interaction. In *Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems* (pp. 1–13). ACM. https://doi.org/10.1145/3290605.3300233. ‏URLs: https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/ ; https://www.microsoft.com/en-us/research/wp-content/uploads/2019/01/Guidelines-for-Human-AI-Interaction-camera-ready.pdf. **מזהים:** S-ch07-05, S-ch07-06
@@ -329,7 +338,8 @@
 7. Buolamwini, J., & Gebru, T. (2018). Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification. *Proceedings of the 1st Conference on Fairness, Accountability and Transparency*, PMLR 81, 77–91. https://proceedings.mlr.press/v81/buolamwini18a.html (PDF: https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf). **מזהים:** S-ch02-01, S-ch02-02
 8. Carlini, N., Tramèr, F., Wallace, E., Jagielski, M., Herbert-Voss, A., Lee, K., Roberts, A., Brown, T., Song, D., Erlingsson, Ú., Oprea, A., & Raffel, C. (2021). Extracting Training Data from Large Language Models. In *30th USENIX Security Symposium (USENIX Security 21)* (pp. 2633–2650). USENIX Association. https://www.usenix.org/conference/usenixsecurity21/presentation/carlini-extracting (PDF: https://www.usenix.org/system/files/sec21-carlini-extracting.pdf). **מזהים:** S-ch06-07 **(מומלץ)**, S-ch06-08
    - Preprint: arXiv:2012.07805 (2020). https://arxiv.org/abs/2012.07805. **מזהה:** S-ch06-06
-9. Dell'Acqua, F., McFowland III, E., Mollick, E., Lifshitz, H. [Lifshitz-Assaf ב-OpenAlex], Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., & Lakhani, K. R. (2026). Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality. *Organization Science*, 37(2), 403–423. https://doi.org/10.1287/orsc.2025.21838. **מזהה:** S-ch07-04
+9. Dell'Acqua, F., McFowland III, E., Mollick, E., Lifshitz, H. [Lifshitz-Assaf ב-OpenAlex], Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., & Lakhani, K. R. (2026). Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality. *Organization Science*, 37(2), 403–423. https://doi.org/10.1287/orsc.2025.21838. **מזהה:** S-ch07-04 **(מומלץ)**
+   - גרסת נייר עבודה (M8): Dell'Acqua, F., McFowland III, E., Mollick, E., Lifshitz-Assaf, H., Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., & Lakhani, K. R. (2023). *Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of AI on Knowledge Worker Productivity and Quality* (Harvard Business School Working Paper 24-013). https://doi.org/10.2139/ssrn.4573321 (העותק שנקרא: https://mitsloan.mit.edu/sites/default/files/2023-10/SSRN-id4573321.pdf). **מזהה:** S-ch07-14 (בציון שזו גרסת נייר עבודה)
 10. European Parliament and Council of the European Union. (2024). Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence (AI Act). Article 14: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14 ; דף המידע של EU-OSHA: https://osha.europa.eu/en/legislation/directive/regulation-20241689eu-artificial-intelligence. **מזהים:** S-ch07-08, S-ch07-09
 11. Gebru, T., Morgenstern, J., Vecchione, B., Vaughan, J. W., Wallach, H., Daumé III, H., & Crawford, K. (2021). Datasheets for datasets. *Communications of the ACM*, 64(12), 86–92. https://doi.org/10.1145/3458723. **מזהה:** S-ch02-05 **(מומלץ לציטוט)**
     - arXiv:1803.09010 (v1 2018; v8 2021). https://arxiv.org/abs/1803.09010 ; https://arxiv.org/pdf/1803.09010v8. **מזהים:** S-ch02-03, S-ch02-04 (את התוכן מייחסים לגרסאות האלה)
@@ -343,6 +353,7 @@
 19. Google for Developers. (n.d.). Thresholds and the confusion matrix. *Machine Learning Crash Course*. https://developers.google.com/machine-learning/crash-course/classification/thresholding. **מזהה:** S-ch05-07
 20. Guo, C., Pleiss, G., Sun, Y., & Weinberger, K. Q. (2017). On Calibration of Modern Neural Networks. In *Proceedings of the 34th International Conference on Machine Learning*, PMLR 70:1321–1330. https://proceedings.mlr.press/v70/guo17a.html (PDF: http://proceedings.mlr.press/v70/guo17a/guo17a.pdf). **מזהים:** S-ch06-04, S-ch06-05
 20א. Hardt, M., & Recht, B. (2022). *Patterns, Predictions, and Actions: A story about machine learning*. Princeton University Press. https://mlstory.org/ (פרק 6 "Generalization": https://mlstory.org/generalization.html; פרק 8 "Datasets": https://mlstory.org/data.html). DOI ו-ISBN לא אומתו. **מזהים:** S-ch05-12, S-ch05-13 (נוסף ב-M5B)
+20ב. Harvard Business School AI Institute. (2026, April 9). *Back to the Beginnings of AI at Work*. https://aiinstitute.hbs.edu/?p=29980. **מזהה:** S-ch07-15 (נוסף ב-M8; מקור משני)
 21. Holtzman, A., Buys, J., Du, L., Forbes, M., & Choi, Y. (2020). The Curious Case of Neural Text Degeneration. *ICLR 2020*. arXiv:1904.09751. https://doi.org/10.48550/arXiv.1904.09751. **מזהה:** S-ch04-03
 22. Hugging Face. (n.d.). Generation strategies. *Transformers documentation*. https://huggingface.co/docs/transformers/generation_strategies. **מזהה:** S-ch04-07
 23. Hugging Face. (n.d.). Tokenization algorithms. *Transformers documentation*. https://huggingface.co/docs/transformers/tokenizer_summary. **מזהה:** S-ch04-06
@@ -375,6 +386,7 @@
 47. scikit-learn developers. (n.d.). 12. Common pitfalls and recommended practices (v1.9.1). https://scikit-learn.org/stable/common_pitfalls.html. **מזהה:** S-ch02-08
 48. scikit-learn developers. (n.d.). Effect of model regularization on training and test error (v1.9.1). https://scikit-learn.org/stable/auto_examples/model_selection/plot_train_error_vs_test_error.html. **מזהה:** S-ch05-03
 49. Sennrich, R., Haddow, B., & Birch, A. (2016). Neural Machine Translation of Rare Words with Subword Units. In *Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)* (pp. 1715–1725). ACL. https://doi.org/10.18653/v1/P16-1162. **מזהה:** S-ch04-02
+49א. Shalev-Shwartz, S., & Ben-David, S. (2014). *Understanding Machine Learning: From Theory to Algorithms*. Cambridge University Press. ISBN 978-1-107-05713-5. https://doi.org/10.1017/CBO9781107298019 (דף הספר באתר המחבר: https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/). **מזהה:** S-ch05-14 (נוסף ב-M8)
 50. Sokolova, M., & Lapalme, G. (2009). A systematic analysis of performance measures for classification tasks. *Information Processing & Management*, 45(4), 427–437. https://doi.org/10.1016/j.ipm.2009.03.002. **מזהה:** S-ch05-11 (מטא-דאטה בלבד)
 51. Stanford University, CS231n. (n.d.). Neural Networks Part 1: Setting up the Architecture. *CS231n Deep Learning for Computer Vision*. https://cs231n.github.io/neural-networks-1/. **מזהה:** S-ch03-01
 52. Stone, P., Brooks, R., Brynjolfsson, E., Calo, R., Etzioni, O., Hager, G., Hirschberg, J., Kalyanakrishnan, S., Kamar, E., Kraus, S., Leyton-Brown, K., Parkes, D., Press, W., Saxenian, A., Shah, J., Tambe, M., & Teller, A. (2016). *Artificial Intelligence and Life in 2030*. One Hundred Year Study on Artificial Intelligence: Report of the 2015-2016 Study Panel. Stanford University. https://ai100.stanford.edu/2016-report. **מזהים:** S-ch01-07 ("Defining AI"), S-ch01-08 ("AI Research Trends")
@@ -394,12 +406,13 @@
 | 2 | 14 | 12 | 2 | 0 | 9 | 3 | 2 |
 | 3 | 5 | 4 | 1 | 0 | 3 | 1 | 1 |
 | 4 | 8 | 8 | 0 | 0 | 7 | 1 | 0 |
-| 5 | 13 | 12 | 1 | 0 | 12 | 0 | 1 |
+| 5 | 14 | 13 | 1 | 0 | 13 | 0 | 1 |
 | 6 | 13 | 10 | 3 | 0 | 7 | 3 | 3 |
-| 7 | 13 | 10 | 2 | 1 | 4 | 6 | 3 |
-| **סה"כ** | **76** | **64** | **11** | **1** | **49** | **15** | **12** |
+| 7 | 15 | 12 | 2 | 1 | 6 | 6 | 3 |
+| **סה"כ** | **79** | **67** | **11** | **1** | **52** | **15** | **12** |
 
 הערות:
+- עדכון M8 ‏(2026-11-30): נוספו S-ch05-14, ‏S-ch07-14 ו-S-ch07-15, כולם בטקסט מלא. 79 המזהים ממופים כעת ל-61 רשומות ביבליוגרפיות (נוספו 49א ו-20ב; ‏S-ch07-14 הוא תת-פריט של רשומה 9). שורות פרק 5 ופרק 7 והסה"כ עודכנו.
 - עדכון M5B ‏(2026-11-19): נוספו S-ch03-05, ‏S-ch05-12 ו-S-ch05-13, כולם בטקסט מלא. 76 המזהים ממופים כעת ל-59 רשומות ביבליוגרפיות.
 - "שמישות" כולל רשומות ברמת טקסט מלא וברמת תקציר בלבד. ברמת תקציר הטענות מוגבלות לתקציר.
 - 73 המזהים ממופים ל-57 רשומות ביבליוגרפיות.

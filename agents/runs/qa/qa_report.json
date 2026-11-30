@@ -32,8 +32,26 @@
  {
   "skill": "qa-BiDi",
   "status": "PASS",
+  "check": "inline math never split across RTL lines (D-m5b-03)",
+  "detail": "\\binoppenalty, \\relpenalty = 10000"
+ },
+ {
+  "skill": "qa-BiDi",
+  "status": "PASS",
+  "check": "no Hebrew inside the English IEEE bibliography (D-m5b-06)",
+  "detail": ""
+ },
+ {
+  "skill": "qa-BiDi",
+  "status": "PASS",
+  "check": "English quotation ending in punctuation is wrapped in [LTR:] (CR-04)",
+  "detail": ""
+ },
+ {
+  "skill": "qa-BiDi",
+  "status": "PASS",
   "check": "Hebrew text extractable from PDF (page 9)",
-  "detail": "2507 Hebrew chars"
+  "detail": "2377 Hebrew chars"
  },
  {
   "skill": "qa-table",
@@ -87,6 +105,12 @@
   "skill": "qa-code",
   "status": "PASS",
   "check": "compiles",
+  "detail": "contact_sheet.py"
+ },
+ {
+  "skill": "qa-code",
+  "status": "PASS",
+  "check": "compiles",
   "detail": "layout.py"
  },
  {
@@ -99,6 +123,12 @@
   "skill": "qa-code",
   "status": "PASS",
   "check": "compiles",
+  "detail": "preflight.py"
+ },
+ {
+  "skill": "qa-code",
+  "status": "PASS",
+  "check": "compiles",
   "detail": "qa.py"
  },
  {
@@ -106,6 +136,18 @@
   "status": "PASS",
   "check": "compiles",
   "detail": "screenshots.py"
+ },
+ {
+  "skill": "qa-code",
+  "status": "PASS",
+  "check": "compiles",
+  "detail": "test_codex_regressions.py"
+ },
+ {
+  "skill": "qa-code",
+  "status": "PASS",
+  "check": "compiles",
+  "detail": "test_m8_regressions.py"
  },
  {
   "skill": "qa-code",
@@ -134,19 +176,13 @@
  {
   "skill": "qa-code",
   "status": "PASS",
-  "check": "summary JSON consistent with CSV",
+  "check": "CSV epoch order, final/best scores, loss and gaps agree with summary",
   "detail": "40 epochs"
  },
  {
   "skill": "qa-code",
   "status": "PASS",
   "check": "figure 5.1 newer than its CSV",
-  "detail": ""
- },
- {
-  "skill": "qa-code",
-  "status": "PASS",
-  "check": "experiment reproducible (re-run, byte-identical CSV)",
   "detail": ""
  },
  {
@@ -297,7 +333,7 @@
   "skill": "qa-typeset",
   "status": "PASS",
   "check": "printed page numbers equal PDF page numbers",
-  "detail": "43 pages"
+  "detail": "45 pages"
  },
  {
   "skill": "qa-typeset",
@@ -308,8 +344,38 @@
  {
   "skill": "qa-typeset",
   "status": "PASS",
+  "check": "no URL broken right after its scheme (D-m5b-06)",
+  "detail": ""
+ },
+ {
+  "skill": "qa-typeset",
+  "status": "PASS",
+  "check": "in-text citations tied to the previous word (no widow \"[36].\")",
+  "detail": ""
+ },
+ {
+  "skill": "qa-typeset",
+  "status": "PASS",
+  "check": "no Hebrew inside \\nolinkurl paths (F-01)",
+  "detail": ""
+ },
+ {
+  "skill": "qa-typeset",
+  "status": "PASS",
+  "check": "TXT paragraph breaks kept in generated TeX (F-10)",
+  "detail": ""
+ },
+ {
+  "skill": "qa-typeset",
+  "status": "WARN",
+  "check": "no near-empty chapter-end page (< 14 lines)",
+  "detail": "pages 19"
+ },
+ {
+  "skill": "qa-typeset",
+  "status": "PASS",
   "check": "at least 25 pages",
-  "detail": "43 pages"
+  "detail": "45 pages"
  },
  {
   "skill": "qa-typeset",
@@ -537,7 +603,7 @@
   "skill": "qa-cls-version",
   "status": "PASS",
   "check": "ProvidesClass = \\aibook@version = latest CHANGELOG",
-  "detail": "1.2.0 / 1.2.0 / 1.2.0"
+  "detail": "1.3.0 / 1.3.0 / 1.3.0"
  },
  {
   "skill": "qa-cls-version",
@@ -549,6 +615,6 @@
   "skill": "qa-cls-version",
   "status": "PASS",
   "check": "compiled with this class version",
-  "detail": "v1.2.0 in main.log"
+  "detail": "v1.3.0 in main.log"
  }
 ]

@@ -1,0 +1,2 @@
+# Patches are applied byte-for-byte: no CRLF conversion (IR-24)
+*.patch -text

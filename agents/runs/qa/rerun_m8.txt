@@ -1,0 +1,6 @@
+PASS | fixed random seed | 42
+PASS | scaler fitted on training split only (no leakage) | 
+PASS | model never fitted on the test split | 
+PASS | CSV epoch order, final/best scores, loss and gaps agree with summary | 40 epochs
+PASS | figure 5.1 newer than its CSV | 
+PASS | experiment reproducible (re-run, byte-identical CSV) | 

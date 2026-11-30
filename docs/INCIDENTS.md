@@ -85,7 +85,7 @@
 - **השערה (09):** אותו מנגנון של IR-05. החלק השני של תיבה שבורה נבנה מחוץ לעטיפת ה-LTR. לא נבדק לעומק.
 - **מניעה:**
   - CLS 1.1.0: תיבות לא נשברות, ‏`Ligatures=NoCommon`, ‏`keywordsbox`.
-  - שלוש בדיקות חדשות ב-qa-BiDi: גופנים עבריים בלי ליגטורות, אין `egin{tcolorbox}` מחוץ למחלקה, תיבות `unbreakable`.
+  - שלוש בדיקות חדשות ב-qa-BiDi: גופנים עבריים בלי ליגטורות, אין `\begin{tcolorbox}` מחוץ למחלקה, תיבות `unbreakable`.
   - הלקח: qa-super הוא תנאי הכרחי ולא מספיק, והבדיקה החזותית של Detector נשארת חובה.
 
 ## IR-12: עובדה שגויה בקובץ העובדות (M4)
@@ -134,24 +134,24 @@
 - **מניעה:** מגבלת זמן בכל שלב של `build.py` (‏300 שניות), בכל קריאה לכלי חיצוני ב-`qa.py` (‏240 שניות) וב-`layout.py` (‏60 שניות). תקלה כזו נכשלת עכשיו במפורש במקום להיתקע.
 
 
-## IR-20 ? Windows execution helper failed before command startup
+## IR-20 — Windows execution helper failed before command startup
 
 PowerShell, cmd.exe and Node failed even for working-directory and Git reads. The execution helper reported `helper_unknown_error: setup refresh had errors`. Retrying in both shells and restarting Windows plus updating Codex did not restore the managed execution path. Launching Codex in Windows unelevated sandbox mode restored five read-only diagnostics. This establishes recovery of process startup. MiKTeX execution and restricted paths require their own verification. The specific cause of the original helper failure was not established.
 
-## IR-21 ? Quantitative and causal claims escaped structural checks
+## IR-21 — Quantitative and causal claims escaped structural checks
 
 CR-01 through CR-03 resulted from loss of units or scope when translating results and mechanisms into prose. Source-key checks could validate the presence of citations but could not compare the claim to its primary passage. The committee now requires result-unit, population, comparator and mask-index checks against the original study. See [the evidence table](CODEX_REVIEW.md).
 
-## IR-22 ? Mixed-direction question punctuation
+## IR-22 — Mixed-direction question punctuation
 
 The automatic Latin detector wrapped letters without the adjacent question mark in the Turing example. The resulting punctuation traveled with the RTL context. The preventive check is an explicit full-phrase LTR span, checked both in generated TeX and the rendered PDF.
 
-## IR-23 ? Experiment summary validated only partially
+## IR-23 — Experiment summary validated only partially
 
 The legacy code QA compared row count and final test score. The strengthened test compares ordered epochs, final and best row data, and derived gaps. Reruns now report a failed process or missing artifact explicitly. Byte equality can still depend on numerical package versions. Chart freshness remains a separate check.
 
 
-### IR-20 follow-up ? environment recovery and residual build limits
+### IR-20 follow-up — environment recovery and residual build limits
 
 Liat reported recovering basic execution in the unelevated sandbox, correcting Python PATH, creating the HW2 virtual environment, setting PYTHONUTF8, installing Python dependencies, updating MiKTeX, prioritizing MiKTeX-New, installing Strawberry Perl and passing Latexmk/Biber version probes. Codex verified Python imports and executable resolution, reproduced the experiment, and exercised the real build. Latexmk advanced to LuaLaTeX, but format initialization still failed with access denied. A direct run with bounded timeout and workspace-local caches hit registry setup permissions. Git staging independently failed on index.lock creation while no pre-existing lock was visible.
 
@@ -159,3 +159,49 @@ Liat reported recovering basic execution in the unelevated sandbox, correcting P
 ### Final management decision
 
 The updated tool versions and Python environment made dependency imports, chart generation and byte-identical experiment reproduction possible. LuaLaTeX format initialization still failed with access denied. Liat chose to retain the original consistent PDF and sources and archive the proposals. This limits publication risk and avoids further work on the local TeX setup. The Git restriction also persisted in the documentation phase: staging could not create index.lock, fetch could not open FETCH_HEAD, and the shell's GitHub connection failed at its configured proxy. No stale index lock was present. The exact registry permission cause beyond the observed denials was not established.
+
+
+## IR-24: הטלאי של ליאת "לא חל" על הענף (M8, ‏2026-11-30)
+- **מה קרה:** `git apply --check` על `docs/review-evidence/proposed-publication-corrections.patch` נכשל בכל ששת הקבצים, אף שהבסיס זהה.
+- **סיבת שורש (נבדקה):** ‏`core.autocrlf=true`. ה-blob של הטלאי ב-Git הוא LF, אבל בעותק העבודה הוא נשמר כ-CRLF (`git ls-files --eol`: ‏`i/lf w/crlf`). קובצי היעד הם LF.
+- **תיקון:** הטלאי הוחל מה-blob עצמו (`git show HEAD:<path>`). ה-SHA-256 של ה-blob זהה לזה שליאת תיעדה (`4967eece…`), ו-`git apply --check` עבר.
+- **מניעה:** ‏`.gitattributes` מסמן `*.patch` כ-`-text`, כך ש-Git לא ימיר את שורות הטלאי.
+
+## IR-25: תיקון שנבדק "ברמת המקור" עדיין סתר את רשומות המקורות (M8)
+- **מה קרה:** שניים מהתיקונים שליאת הציעה סתרו את רשומות המקורות המאומתות של הפרויקט:
+  - CR-01: ניסוח ב"נקודות אחוז", שהרשומה של S-ch07-04 אסרה.
+  - CR-05: הגדרה ששויכה ל-S-ch05-13, שהרשומה אסרה לשייך לו.
+- **בירור (research-agent, ‏`agents/runs/research_m8_r1.md`):** בשני המקרים התוכן נכון, והייחוס שגוי.
+  - "19 נקודות אחוז" מופיע בנייר העבודה (S-ch07-14), ולא בתקציר השפוט.
+  - ההגדרה "שגיאת הכללה = השגיאה הצפויה" מופיעה ב-Shalev-Shwartz & Ben-David ‏(S-ch05-14).
+  - הביקורת של ליאת צדקה במהות, והרשומה הישנה שלנו הייתה שמרנית מדי ב-CR-01.
+- **לקח:** ביקורת עצמאית ורשומות המקורות יכולות לטעות שתיהן. לכן כל הצעת טקסט חיצונית עוברת אימות של research-agent **לפני** שהיא נכנסת לספר, וההכרעה מתועדת עם ציטוט.
+
+## IR-26: בדיקת רגרסיה שלא תופסת את הליקוי שלשמו נכתבה (M8)
+- **מה קרה:** בגרסה הראשונה של בדיקת "URL שבור אחרי https:" בחיפוש שורה שמסתיימת ב-`https:`. כשהורצה על `releases/book_v1.0.pdf` היא **עברה**, אף שהליקוי קיים שם.
+- **סיבת שורש:** ‏pdftotext מחבר את שני חלקי ה-URL השבור לשורה אחת עם רווח (`https: //osha…`).
+- **תיקון ומניעה:** הבדיקה מחפשת `https?:/{0,2}\s+`, ועל v1.0 היא נכשלת בשלושה מקומות: ‏[60] ושתי כתובות של Google. כל בדיקה חדשה ב-M8 הורצה גם על התוצר ההיסטורי כ"בדיקת מוטציה", כדי לוודא שהיא אכן נכשלת על הליקוי המקורי.
+
+## IR-27: אבחון תקלת ההידור של ליאת (IR-20), מהסביבה המקורית (M8)
+- **ממצאים:**
+  - במחשב שבו נבנה v1.0 שרשרת הכלים תקינה: ‏LuaHBTeX 1.24.0 ‏(MiKTeX 25.12), ‏biber 2.21, ‏latexmk 4.89, ‏poppler 24.04, ‏Python 3.13.2.
+  - בנייה של הבסיס (`9be9026`) הפיקה PDF בן 43 עמודים, שהטקסט שלו זהה ל-v1.0 (md5 של pdftotext).
+- **אבחנה (מבוססת על הלוגים שליאת תיעדה, לא על שחזור):**
+  - "Windows error 5" הוא ACCESS_DENIED. ארגז החול של Codex מנע מ-MiKTeX לכתוב את `lualatex.fmt` ואת הגדרות המשתמש ב-registry ובפרופיל.
+  - אזהרת Matplotlib על Assistant פירושה שהגופן לא הותקן בסביבה של ליאת, או שמטמון הגופנים לא רוענן.
+  - שתי התקלות תלויות סביבה, ולא בקוד הפרויקט.
+- **מניעה:** ‏`scripts/preflight.py` מהדר מסמך LuaLaTeX קטן עם Assistant ובודק ש-Matplotlib מוצא את הגופן. כך שתי התקלות מתגלות לפני הבנייה, עם הוראת תיקון. ב-README נוסף סעיף התקנה ופתרון תקלות.
+
+
+## IR-28: הידור שנתקע חזר על עצמו, והמגבלה מ-IR-19 עצרה אותו (M8, ‏2026-11-30)
+- **מה קרה:** הבנייה אחרי עדכון הנספח. מעבר LaTeX ראשון הסתיים ב-80 שניות. `layout.py` ביקש מעבר נוסף, כי הנספח נוסף לרשימת הפרקים הצפופים, והמעבר הזה לא הסתיים: `[FAILED] latex: timed out after 300s` (`build_logs/latex.log`).
+- **מה עבד:** מגבלת הזמן מ-IR-19 הכשילה את השלב במפורש, ולא נוצר `book.pdf` חלקי. בנייה חוזרת אחת, בלי שום שינוי, עברה בתוך 30 שניות למעבר והפיקה 44 עמודים (`build_logs/build_run2.txt`).
+- **סיבה:** לא נקבעה. זה המופע הרביעי של אותה תופעה, והוא תומך בהשערה של IR-19 (בעיה ברמת המערכת, לא בקוד הפרויקט). לא נוספה עקיפה, כי המגבלה הקיימת עשתה את עבודתה.
+- **לקח:** בדיקה שנכשלת במפורש עדיפה על בנייה שנתקעת. ב-README נוסף סעיף פתרון תקלות: אם השלב נכשל על זמן, מריצים שוב פעם אחת לפני שמחפשים באג.
+
+## IR-29: כל פסקאות ה-TXT של סעיף התמזגו לפסקה אחת, מ-v0.9 ועד המועמד הראשון של v1.0.1 (M8)
+- **מה קרה:** ‏`txt2tex.py` כתב כל פסקה כשורה אחת שמסתיימת ב-`\n` בודד. ב-LaTeX שורה חדשה בודדת היא רווח ולא סוף פסקה, ולכן כל הפסקאות הרצופות בסעיף הודפסו כפסקה אחת. בבדיקה על v1.0: ‏13 מיזוגים בפרק 5 ו-12 בנספח.
+- **איך התגלה:** הביקורת העצמאית הסופית (F-10) מצאה את זה רק בתיבת המעבדה בעמ' 16. כשבדקנו את הגורם, התברר שהליקוי חל על כל הספר.
+- **למה לא התגלה קודם:** ליקוי שנמצא בכל מקום נראה כמו סגנון. הבדיקות בדקו כל פסקה לגופה, ואף אחת לא השוותה את מספר הפסקאות ב-TXT למספר הפסקאות ב-PDF. שלוש ביקורות קודמות (Detector, ‏ChatGPT, ‏Codex) לא דיווחו עליו.
+- **תיקון:** ‏`flush()` מסיים כל פסקה בשורה ריקה. הספר גדל ל-45 עמודים, ו-`layout.py` הדק את הפרקים בלי עמודים כמעט ריקים.
+- **מניעה:** ‏qa-typeset נכשל אם יש בקובץ TeX שנוצר שתי שורות פרוזה רצופות. הבדיקה נכשלת על ה-TeX של v1.0, כפי שנדרש בבדיקת מוטציה. נוספה גם בדיקת יחידה.

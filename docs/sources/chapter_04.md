@@ -6,6 +6,7 @@
 - **שאלת מפתח:** מה קורה אחרי שנקליד שאלה?
 - **נושאים (PRD סעיף 5):** טוקנים, ייצוגים (embeddings), קשב, חיזוי הטוקן הבא, בחירה מתוך הסתברויות (softmax, דגימה, טמפרטורה), תרשים תהליך בן 8 בלוקים לפחות ודיון בפשטנותו.
 - **סיכום:** 8 מקורות מאומתים. 6 מהם בטקסט מלא (4 מאמרים אקדמיים ו-2 עמודי תיעוד רשמי), אחד בטקסט מלא שהשנה שלו אומתה בעקיפין, ואחד ברמת תקציר בלבד.
+- **עדכון M8, סבב 1 (2026-11-30, ביקורת Codex, ‏CR-03):** טענה 6 של S-ch04-01 (מסכת המפענח) תוקנה עם ציטוטים מילוליים מסעיפים 3.1 ו-3.2.3: כל מיקום רואה גם את עצמו. נבדק ש-S-ch04-04 אינו מתאר את המסכה. לא נוספו רשומות.
 
 > הערה על שיטת האימות: קובצי ה-PDF של המאמרים (arXiv, ‏ACL Anthology ו-CDN של OpenAI) הורדו ונקראו עמוד אחר עמוד. המיקומים (סעיף, משוואה ועמוד) שמופיעים כאן נבדקו מול הטקסט עצמו. ציטוטים ישירים קצרים מסומנים במירכאות. כל השאר הוא פרפרזה.
 
@@ -30,6 +31,14 @@
   4. נוסחת Scaled Dot-Product Attention, משוואה (1) (סעיף 3.2.1, עמ' 4). ההכפלה ב-1/√d_k נועדה למנוע מצב שבו מכפלות סקלריות גדולות דוחפות את ה-softmax לאזור של גרדיאנטים קטנים מאוד (סעיף 3.2.1 והערת שוליים 4, עמ' 4).
   5. Multi-Head Attention: כמה "ראשי" קשב פועלים במקביל. במאמר h = 8 ו-d_k = d_v = 64 (סעיף 3.2.2, עמ' 4–5).
   6. במפענח יש מיסוך: כל מיקום רשאי לפנות רק למיקומים שלפניו, וכך נשמרת התכונה האוטו-רגרסיבית (סעיף 3.1 "Decoder", עמ' 3; סעיף 3.2.3, עמ' 5).
+     - **(M8, אומת ב-2026-11-30) תיקון ניסוח:** הפרפרזה "רק למיקומים שלפניו" **לא מדויקת**. לפי המקור, כל מיקום רואה את המיקומים שלפניו **וגם את עצמו**. היא נשארת כאן לתיעוד היסטורי בלבד. ציטוטים מילוליים (מגרסת HTML של arXiv, ‏1706.03762v7; הכלי פיצל משפטים ארוכים):
+       - סעיף 3.2.3: self-attention במפענח נועד "allow each position in the decoder to attend to all positions in the decoder up to and including that position." ‏(חלקי.)
+       - סעיף 3.2.3: "We need to prevent leftward information flow in the decoder to preserve the auto-regressive property."
+       - סעיף 3.2.3: המימוש הוא "masking out (setting to −∞) all values in the input of the softmax which correspond to illegal connections." ‏(חלקי.)
+       - סעיף 3.1, ‏Decoder: "This masking, combined with fact that the output embeddings are offset by one position," ... "ensures that the predictions for position i can depend only on the known outputs at positions less than i." ‏(שני חלקים של אותו משפט.)
+     - **הקשר לחיזוי הטוקן הבא (פרשנות של הציטוטים):** המיקום i רואה את עצמו ואת מה שלפניו. אבל מכיוון שפלטי המפענח מוזזים במיקום אחד, הקלט במיקום i הוא הטוקן i−1. לכן החיזוי במיקום i תלוי רק בפלטים שבמיקומים הקטנים מ-i, והוא חיזוי של הטוקן הבא, שעדיין לא נראה.
+     - **S-ch04-04 (GPT-2):** בסעיף 2.3 (עמ' 4, נקרא שוב ב-M8) **אין** תיאור של המסכה. כתוב רק שהמודל מבוסס Transformer ו-"largely follows the details of the OpenAI GPT model (Radford et al., 2018)". את המסכה אין לייחס ל-S-ch04-04.
+     - **פרק 4, שורה 44 (הנוסח הנוכחי):** "בקשב סיבתי כל מיקום רשאי להיעזר בטוקן הנוכחי ובטוקנים שלפניו. כך המודל מנבא את הטוקן הבא בלי לראות אותו מראש [S-ch04-01]" **מאושר** בתוכן. הערה: המונח "קשב סיבתי" (causal) אינו מופיע במאמר, שמדבר על masking. זה מונח מקובל, אבל הוא אינו מצוטט מהמקור.
   7. **Embeddings ו-Softmax:** וקטורים נלמדים ממירים טוקנים לווקטורים בממד d_model. טרנספורמציה לינארית ו-softmax ממירות את פלט המפענח ל-"predicted next-token probabilities" (סעיף 3.4, עמ' 5). במאמר d_model = 512 (סעיף 3.1, עמ' 3).
   8. איור 1 (עמ' 3) מציג את הארכיטקטורה מלמטה למעלה: Input/Output Embedding, ‏Positional Encoding, ‏Multi-Head Attention, ‏Feed Forward, ‏Linear, ‏Softmax ו-"Output Probabilities".
   9. נתוני טוקניזציה: עבור אנגלית-גרמנית השתמשו ב-byte-pair encoding עם אוצר מילים משותף של כ-37,000 טוקנים. עבור אנגלית-צרפתית השתמשו באוצר word-piece של 32,000 (סעיף 5.1, עמ' 7).
@@ -260,3 +269,5 @@
 | 15 | https://openai.com/index/better-language-models/ | FAILED | HTTP 403 Forbidden |
 | 16 | https://api.openalex.org/works?search=Language%20Models%20are%20Unsupervised%20Multitask%20Learners&per-page=3 | OK (ללא תוצאה רלוונטית) | החיפוש לא החזיר את דוח GPT-2 |
 | 17 | https://api.semanticscholar.org/graph/v1/paper/search?query=Language+Models+are+Unsupervised+Multitask+Learners&fields=title,year,authors,venue,publicationDate,externalIds&limit=3 | FAILED | HTTP 429 Too Many Requests |
+| 18 | https://arxiv.org/html/1706.03762 | OK | M8, 2026-11-30. ‏v7. ציטוטים מסעיפים 3.1 ו-3.2.3 על המסכה. ‏S-ch04-01 |
+| 19 | https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf | OK | M8. הממיר לא חילץ טקסט. הקובץ נשמר ועמוד 4 (סעיף 2.3) נקרא ישירות. אין בו תיאור מסכה. ‏S-ch04-04 |

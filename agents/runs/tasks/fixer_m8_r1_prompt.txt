@@ -1,0 +1,11 @@
+משימת fixer-agent: ‏M8, סבב 1. המפעיל: ה-Orchestrator, ‏2026-11-30.
+
+דוח הליקויים: agents/runs/qa/qa_report.md (qa-super, ‏99 PASS ‏/ 1 FAIL). הליקוי היחיד:
+  qa-BiDi | FAIL | English quotation ending in punctuation is wrapped in [LTR:] (CR-04) | appendix.txt:70 "Can machines think?"
+
+רקע: ב-v1.0 הציטוט האנגלי "Can machines think?" בתוך טקסט עברי הודפס עם סימן שאלה במקום שגוי (ממצא CR-04 של ליאת). הפתרון בממיר הוא סימון מפורש: `[LTR:"Can machines think?"]`. הממיר הופך אותו ל-\textenglish{“Can machines think?”}. כך זה כבר נעשה ב-chapters/chapter_01.txt, שורה 15.
+
+קובץ מותר לעריכה: chapters/appendix.txt בלבד.
+תיקון: בשורה 70 עטוף את הציטוט כך: `"Can machines think?"` ← `[LTR:"Can machines think?"]`. אל תשנה שום מילה אחרת. אם יש עוד ציטוט אנגלי באותו פרק שמסתיים בסימן פיסוק בתוך המירכאות, עטוף גם אותו ודווח.
+
+פלט סיום: טבלה | שורה | לפני | אחרי |, ורשימת הקבצים ששונו.

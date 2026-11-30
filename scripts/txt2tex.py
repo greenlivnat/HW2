@@ -7,6 +7,7 @@ Markup (docs/STYLE_GUIDE.md section 5) -> LaTeX:
   five box markers                         -> behindbox / thinkbox / labbox / conceptbox / mythbox
   [נוסחה] ... [/נוסחה]                     -> equation
   $...$ inside a line                      -> inline math, raw LaTeX (a literal dollar sign is not allowed)
+  [LTR:English phrase?]                   -> explicit left-to-right text, including punctuation
   [טבלה X: t] rows "a | b" [/טבלה]          -> table + tabularx (first row = header)
   [איור X: t | ...]                        -> figure (asset from FIGURES below)
   [ממתין ...]                              -> \\placeholder (qa-typeset fails the build on it)
@@ -43,6 +44,7 @@ BOXES = {
 }
 CITE = re.compile(r"\[(S-ch\d\d-\d\d)\](?:\s*\[(S-ch\d\d-\d\d)\])*")
 CITE_ALL = re.compile(r"S-ch\d\d-\d\d")
+CITE_TIED = re.compile(r" ?" + CITE.pattern)     # citation plus the single space before it
 warnings = []
 
 
@@ -66,33 +68,46 @@ def label_id(x):
     return x.replace("נ", "A")
 
 
-MATH = re.compile(r"\$([^$\n]+)\$")
+INLINE_RUN = re.compile(r"\$[^$\n]+\$|\[LTR:([^\[\]\n]+)\]")
 
 
 def inline(s):
-    # Inline math "$...$" is passed to LaTeX unescaped (M5B: raw "x_i" / "\sum" leaked into the
-    # PDF as text, page 17 of v0.9). Math is protected by placeholders while the rest is escaped.
-    maths = []
+    # Protect raw inline math and explicitly directed text while converting the surrounding prose.
+    runs = []
+
     def _keep(m):
-        maths.append("$" + m[1] + "$")
-        return f"\x00{len(maths) - 1}\x00"
-    s = MATH.sub(_keep, s)
+        if m[1] is None:
+            runs.append(m[0])
+        else:   # English typographic quotes inside an LTR run: "x" -> “x” (M8, CR-04 follow-up)
+            runs.append(r"\textenglish{" + esc(re.sub(r'"([^"]*)"', "“\\1”", m[1])) + "}")
+        return f"\x00{len(runs) - 1}\x00"
+
+    s = INLINE_RUN.sub(_keep, s)
     s = esc(s)
-    s = CITE.sub(lambda m: r"\cite{" + ",".join(CITE_ALL.findall(m.group(0))) + "}", s)
+    # A citation is tied to the word before it, so "[36]." can never open a line or page alone (M8)
+    s = CITE_TIED.sub(lambda m: ("~" if m.group(0)[0] == " " else "") + r"\cite{"
+                      + ",".join(CITE_ALL.findall(m.group(0))) + "}", s)
     # project-document references used by the appendix, e.g. [docs/PROMPT_HISTORY.md, רשומה 002]
     # paths go into \nolinkurl so that long paths can break at "/" (overfull box, IR-13)
+    # Several paths may be joined by ";" with Hebrew words between them ("a.txt עד b.txt"): only
+    # ASCII path tokens go into \nolinkurl; Hebrew stays prose (M8, F-01: v1.0.1 candidate printed
+    # "דע" reversed inside the monospace path on page 39).
     def _projref(m):
-        parts = m.group(1).split(",", 1)
-        path = parts[0].strip().replace(r"\_", "_")
-        rest = ("," + parts[1]) if len(parts) > 1 else ""
-        return r"\projref{\nolinkurl{" + path + "}" + rest + "}"
-    s = re.sub(r"\[((?:docs|agents|chapters|python|prompts)/[^\]]+)\]", _projref, s)
+        segs = []
+        for seg in m.group(1).split(";"):
+            head, sep, rest = seg.strip().partition(",")
+            words = [r"\nolinkurl{" + w.replace(r"\_", "_") + "}"
+                     if re.fullmatch(r"[A-Za-z0-9_./\\-]+", w) and re.search(r"[/.]", w) else w
+                     for w in head.split()]
+            segs.append(" ".join(words) + ("," + rest if sep else ""))
+        return r"\projref{" + "; ".join(segs) + "}"
+    s = re.sub(r"\[((?:docs|agents|chapters|python|prompts|scripts|latex|\.claude)/[^\]]*)\]", _projref, s)
     s = re.sub(r"(איור|טבלה)\s+(\d|נ)\.(\d+)",
                lambda m: f"{m[1]}~\\ref{{{'fig' if m[1] == 'איור' else 'tab'}:{label_id(m[2])}.{m[3]}}}", s)
     s = re.sub(r"(\s)-\s", r"\1--\\ ", s)
     if "[" in s and re.search(r"\[[^\]]*\]", s):
         warnings.append(f"unconverted bracket markup: {s[:80]}")
-    s = re.sub(r"\x00(\d+)\x00", lambda m: maths[int(m[1])], s)
+    s = re.sub(r"\x00(\d+)\x00", lambda m: runs[int(m[1])], s)
     return s
 
 
@@ -158,7 +173,9 @@ def convert(lines, kind):
     def flush():
         nonlocal para
         if para:
-            out.append(inline(" ".join(para)) + "\n")
+            # a blank line ends the paragraph in LaTeX; with a single "\n" every TXT paragraph of a
+            # section was merged into one, in all versions up to v1.0.1rc (M8, F-10, IR-29)
+            out.append(inline(" ".join(para)) + "\n\n")
             para = []
 
     def close_list():

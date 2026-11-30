@@ -6,6 +6,8 @@
 > סיכום: 4 מקורות מאומתים. שניים בטקסט מלא (S-ch03-01, S-ch03-02), אחד ברמת תקציר (S-ch03-03), אחד ברמת מטא-דאטה בלבד (S-ch03-04).
 >
 > **עדכון M5B, סבב 1 (2026-11-18/19, ליקוי R-ch03-11 וביקורת חיצונית על פסקת tanh):** S-ch03-01 אומת מחדש, ונוספו לו ציטוטים מילוליים על tanh (טענה 9א). נוספה רשומה S-ch03-05 (LeCun, Bottou, Orr & Müller, "Efficient BackProp", 1998, טקסט מלא מעותק באתר של המחבר Bottou). נוסף סעיף "מה מותר ומה אסור לטעון על tanh". סה"כ 5 מקורות מאומתים, שלושה בטקסט מלא.
+>
+> **עדכון M8, סבב 1 (2026-11-30, ביקורת Codex על פרק 3):** S-ch03-01 אומת שוב, ונוספה טענה 10א עם ציטוטים מילוליים על ReLU מת, ‏fully pairwise connected, שכבת הפלט וגרף אציקלי, והערכה של שורות 55 ו-70 בפרק. לא נוספו רשומות.
 
 ---
 
@@ -57,6 +59,16 @@
    - **סייג חשוב מאותו עמוד (תיבת TLDR: "What neuron type should I use?"):** "Use the ReLU non-linearity, be careful with your learning rates and possibly monitor the fraction of" (dead units, לפי ההמשך). על tanh: "Try tanh, but expect it to work worse than ReLU/Maxout." ועל הסיגמואיד: "Never use sigmoid."
    - **מסקנה לכותב:** אותו מקור שאומר "always preferred to the sigmoid" ממליץ ב-TLDR על ReLU כברירת מחדל, ומצפה ש-tanh יעבוד גרוע יותר מ-ReLU/Maxout. לכן אסור להציג את ה-"always" כהעדפה כללית של tanh.
 10. **שכבות** (סעיף Neural Network architectures > Layer-wise organization): "Neural Networks are modeled as collections of neurons that are connected in an acyclic graph." בשכבה מחוברת במלואה (fully-connected): "neurons between two adjacent layers are fully pairwise connected, but neurons within a single layer share no connections." כשאומרים רשת בת N שכבות לא סופרים את שכבת הקלט: "Notice that when we say N-layer neural network, we do not count the input layer." לשכבת הפלט בדרך כלל אין פונקציית הפעלה (פרפרזה).
+10א. **(M8, אומת ב-2026-11-30) ציטוטים מילוליים לביקורת Codex (פרק 3, שורות 55 ו-70).** הכלי פיצל משפטים ארוכים, ולכן חלק מהציטוטים חלקיים:
+   - **(א) ReLU "מת"** (Commonly used activation functions, פסקת ReLU): "That is, the ReLU units can irreversibly die during training since they can get knocked off the data manifold." והמשפט שלפניו: "For example, a large gradient flowing through a ReLU neuron could cause the weights to update in such a way" / "that the neuron will never activate on any datapoint again." ואחריו: "If this happens, then the gradient flowing through the unit will forever be zero from that point on." ובהמשך: "you may find that as much as 40% of your network can be “dead”" (חלקי), ו-"With a proper setting of the learning rate this is less frequently an issue."
+   - **(ב) fully pairwise connected** (Layer-wise organization): "neurons between two adjacent layers are fully pairwise connected, but neurons within a single layer share no connections" (חלקי; זהה לטענה 10).
+   - **(ג) שכבת הפלט** (Layer-wise organization): "Unlike all layers in a Neural Network, the output layer neurons most commonly do not have an activation function" / "(or you can think of them as having a linear identity activation function)." במשפט שאחריו מופיעים "(e.g. in classification)" ו-"which are arbitrary real-valued numbers, or some kind of real-valued target" (חלקי). ובתת-סעיף Example feed-forward computation: "the final Neural Network layer usually doesn’t have an activation function" (חלקי).
+   - **(ד) גרף אציקלי** (Layer-wise organization): "Neural Networks are modeled as collections of neurons that are connected in an acyclic graph." ‏"In other words, the outputs of some neurons can become inputs to other neurons." ‏"Cycles are not allowed since that would imply an infinite loop in the forward pass of a network." **המילה feed-forward אינה מופיעה בתת-סעיף הזה.** היא מופיעה רק בכותרת של תת-הסעיף הבא, "Example feed-forward computation".
+   - **הערכת הנוסח בפרק 3:**
+     - שורה 55 ("נוירון כזה עלול 'למות' במהלך האימון ולהישאר לא פעיל כל עוד כל הקלטים שלו מניבים שיפוע אפס"): **תיקון קל מומלץ.** המקור חזק יותר: "irreversibly die", "never activate on any datapoint again", והשיפוע "will forever be zero". הסייג "כל עוד" אינו מהמקור, והוא מרכך את הטענה. מצד שני, המקור מסביר שהמוות נגרם בדרך כלל מעדכון גדול (גרדיאנט גדול / קצב למידה גבוה), ושבקצב למידה מתאים זה קורה פחות. ניסוח נאמן: "נוירון כזה עלול 'למות' במהלך האימון: עדכון גדול מדי של המשקולות יכול להביא אותו למצב שבו הוא לא מופעל על אף דוגמה, והשיפוע דרכו נשאר אפס מאז והלאה. בקצב למידה מתאים זה קורה לעתים רחוקות יותר [S-ch03-01]."
+     - שורה 70, "ברשת נוירונים בהזנה קדימה ... מקושרים בגרף שאין בו מעגלים": **מאושר בתוכן.** המקור מנסח זאת על "Neural Networks" באופן כללי, בהקשר של הרשתות שהעמוד מתאר, ומנמק במעבר קדימה ("forward pass"). ההגבלה לרשת בהזנה קדימה היא מדויקת יותר מהמקור ולא סותרת אותו, כי רשתות חוזרות (RNN) אינן בעמוד הזה.
+     - שורה 70, "כל נוירון מקבל קלט מכל הנוירונים בשכבה הקודמת, ואילו בין נוירונים באותה שכבה אין קשר": **מאושר** (פרפרזה נאמנה ל-"fully pairwise connected ... share no connections").
+     - שורה 70, "בדוגמה הזאת שכבת הפלט מחזירה ציונים ללא פונקציית הפעלה, אך הבחירה תלויה במשימה": **מאושר עם הערה.** המקור אומר שזה המצב "most commonly", לא רק "בדוגמה הזאת", ומציין שבסיווג הפלט הוא ציוני מחלקות, ובמשימות אחרות ערך ממשי. ה-"הבחירה תלויה במשימה" הוא הסקה סבירה, והעמוד עצמו (טענה 8) משתמש בסיגמואיד כפלט במסווג בינארי.
 11. **ספירת פרמטרים בדוגמת האיור** (סעיף Layer-wise organization):
    - רשת שמאלית: שלושה קלטים, שכבה חבויה של 4 נוירונים ושכבת פלט של 2 נוירונים. "4 + 2 = 6 neurons", ‏20 משקלים ו-6 הטיות, סך הכול "26 learnable parameters".
    - רשת ימנית: שלושה קלטים, שתי שכבות חבויות של 4 נוירונים כל אחת ופלט אחד. "4 + 4 + 1 = 9 neurons", ‏32 משקלים ו-9 הטיות, סך הכול "41 learnable parameters".
@@ -264,3 +276,4 @@
 | http://yann.lecun.com/exdb/publis/pdf/lecun-98b.pdf | FAILED (M5B, ‏ECONNREFUSED אחרי שדרוג ל-HTTPS) |
 | https://leon.bottou.org/papers/lecun-98x | OK (M5B, ציטוט, BibTeX וקישורים ל-PDF) |
 | https://leon.bottou.org/publications/pdf/tricks-1998.pdf | OK (M5B. הממיר לא חילץ טקסט, אבל הקובץ נשמר מקומית ועמודי ה-PDF‏ 1–2 ו-8–12 נקראו ישירות) |
+| https://cs231n.github.io/neural-networks-1/ | OK (M8, 2026-11-30, שני אחזורים ממוקדים: ReLU מת, fully pairwise, שכבת פלט, acyclic graph. ראו טענה 10א) |

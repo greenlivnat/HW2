@@ -1,0 +1,72 @@
+bib entries: 68; distinct cited keys: 66
+cited but undefined: none
+defined but uncited: ['S-ch06-03', 'S-ch06-07']
+S-ch01-01 | no DOI |  | 
+S-ch01-02 | OK | 10.1093/mind/LIX.236.433 | 
+S-ch01-03 | no DOI |  | 
+S-ch01-05 | OK | 10.1038/nature14539 | 
+S-ch01-07 | no DOI |  | 
+S-ch01-08 | no DOI |  | 
+S-ch01-09 | no DOI |  | 
+S-ch01-10 | no DOI |  | 
+S-ch02-01 | no DOI |  | 
+S-ch02-03 | no DOI |  | 
+S-ch02-04 | no DOI |  | 
+S-ch02-06 | OK | 10.1145/2382577.2382579 | 
+S-ch02-08 | no DOI |  | 
+S-ch02-09 | no DOI |  | 
+S-ch02-10 | no DOI |  | 
+S-ch02-11 | no DOI |  | 
+S-ch02-12 | no DOI |  | 
+S-ch02-13 | no DOI |  | 
+S-ch02-14 | no DOI |  | 
+S-ch03-01 | no DOI |  | 
+S-ch03-02 | no DOI |  | 
+S-ch03-03 | OK | 10.1037/h0042519 | 
+S-ch03-04 | OK | 10.1007/BF02478259 | 
+S-ch03-05 | OK | 10.1007/3-540-49430-8_2 | 
+S-ch04-01 | OK (DataCite) | 10.48550/arXiv.1706.03762 | 
+S-ch04-02 | OK | 10.18653/v1/P16-1162 | 
+S-ch04-03 | OK (DataCite) | 10.48550/arXiv.1904.09751 |  (year bib=2020, DataCite=2019: arXiv year vs. venue year)
+S-ch04-04 | no DOI |  | 
+S-ch04-05 | OK (DataCite) | 10.48550/arXiv.1301.3781 | 
+S-ch04-06 | no DOI |  | 
+S-ch04-07 | no DOI |  | 
+S-ch04-08 | OK (DataCite) | 10.48550/arXiv.2005.14165 | 
+S-ch05-01 | no DOI |  | 
+S-ch05-02 | no DOI |  | 
+S-ch05-04 | no DOI |  | 
+S-ch05-05 | OK (DataCite) | 10.24432/C50P49 | 
+S-ch05-06 | no DOI |  | 
+S-ch05-07 | no DOI |  | 
+S-ch05-08 | no DOI |  | 
+S-ch05-09 | no DOI |  | 
+S-ch05-10 | OK (DataCite) | 10.48550/arXiv.1611.03530 |  (year bib=2017, DataCite=2016: arXiv year vs. venue year)
+S-ch05-11 | OK | 10.1016/j.ipm.2009.03.002 | 
+S-ch05-12 | no DOI |  | 
+S-ch05-13 | no DOI |  | 
+S-ch05-14 | OK | 10.1017/CBO9781107298019 | 
+S-ch06-01 | no DOI |  | 
+S-ch06-02 | no DOI |  | 
+S-ch06-03 | OK | 10.1145/3571730 | 
+S-ch06-04 | no DOI |  | 
+S-ch06-05 | no DOI |  | 
+S-ch06-06 | no DOI |  | 
+S-ch06-07 | no DOI |  | 
+S-ch06-08 | no DOI |  | 
+S-ch06-10 | CHECK | 10.6028/NIST.AI.100-1 | title_ok=True year bib=2023 crossref=[2023] author bib='national institute of standards' crossref='tabassi' | Artificial Intelligence Risk Management Framework (AI RMF 1.0)
+S-ch06-11 | no DOI |  | 
+S-ch06-12 | no DOI |  | 
+S-ch06-13 | no DOI |  | 
+S-ch07-01 | OK | 10.1126/science.adh2586 | 
+S-ch07-03 | OK | 10.1093/qje/qjae044 | 
+S-ch07-04 | OK | 10.1287/orsc.2025.21838 | 
+S-ch07-05 | OK | 10.1145/3290605.3300233 | 
+S-ch07-06 | no DOI |  | 
+S-ch07-07 | no DOI |  | 
+S-ch07-08 | no DOI |  | 
+S-ch07-09 | no DOI |  | 
+S-ch07-10 | OK | 10.1073/pnas.2422633122 | 
+S-ch07-13 | OK | 10.1038/s41598-025-97652-6 | 
+S-ch07-14 | OK | 10.2139/ssrn.4573321 | 
+SUMMARY: {'OK (DataCite)': 6, 'no DOI': 44, 'OK': 17, 'CHECK': 1}

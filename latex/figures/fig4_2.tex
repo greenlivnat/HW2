@@ -14,5 +14,6 @@
   \foreach \n in {1,...,9}{\node[num] at ($(s\n.north east)+(-0.08,-0.08)$) {\n};}
   \foreach \a/\b in {1/2,2/3,3/4,4/5,5/6,6/7,7/8,8/9}{\draw[flow] (s\a) -- (s\b);}
   \draw[loop,solid,line width=1.4pt] (s8.south) -- ++(0,-0.8) -| ($(s4.west)+(-0.7,0)$) -- (s4.west);
-  \node[font=\footnotesize\headingfont,text=violet] at (7.1,-5.75) {הטוקן שנבחר מצטרף לרצף, והלולאה חוזרת};
+  % label right of the loop's vertical segment, so the line never crosses it (M8, F-04)
+  \node[font=\footnotesize\headingfont,text=violet,anchor=west] at (7.35,-5.85) {הטוקן שנבחר מצטרף לרצף, והלולאה חוזרת};
 \end{bookdiagram}

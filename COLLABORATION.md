@@ -23,3 +23,8 @@ Liat explicitly authorized publishing only the documentation and preserved revie
 ## Verified GitHub publication
 
 Liat Kafezider authored the 30-file documentation commit `f2aa6d04bf1295390226b38f7810cb46e236b8f4`. Git pushed it to [Liat's personal branch](https://github.com/greenlivnat/HW2/tree/liat/assignment02-critical-review), and the remote hash matched. Codex opened [Pull Request #1](https://github.com/greenlivnat/HW2/pull/1) from that branch into main and GitHub confirmed the review request to greenlivnat. The earlier restrictions above describe the previous attempts. The PR was open when the Hebrew README update began. Merge and post-merge pull remain pending.
+
+
+## Status update (2026-11-30, added during M8; Liat's text above is unchanged)
+
+Pull Request #1 was merged into main on 2026-11-29 by the `greenlivnat` account (merge commit [`9be9026`](https://github.com/greenlivnat/HW2/commit/9be9026)). The "merge pending" statements above describe the earlier state. The proposals were then integrated and verified in branch `livnat/final-academic-remediation`; the consolidated, evidence-linked record of both partners' work is [docs/COLLABORATION.md](docs/COLLABORATION.md). A post-merge `git pull` by Liat is not yet recorded (open human task H2 there).

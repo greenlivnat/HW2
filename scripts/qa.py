@@ -76,6 +76,19 @@ def qa_bidi():
     (r.ok if base and "unbreakable" in base.group(1) else r.fail)("content boxes unbreakable (IR-09)")
     brk = re.findall(r"\\newenvironment\{(\w+)\}[^\n]*\n?[^\n]*[^n]breakable", cls)
     (r.ok if not brk else r.fail)("no breakable content boxes (IR-09, IR-15)", ", ".join(brk) or "none")
+    # M8 regressions (v1.0.1)
+    pen = all(re.search(rf"\\{p}penalty=10000", cls) for p in ("binop", "rel"))
+    (r.ok if pen else r.fail)("inline math never split across RTL lines (D-m5b-03)", "\\binoppenalty, \\relpenalty = 10000")
+    bib = (ROOT / "references.bib").read_text(encoding="utf-8")
+    heb = sorted({l.strip()[:50] for l in bib.splitlines() if re.search(r"[֐-׿]", l)})
+    (r.ok if not heb else r.fail)("no Hebrew inside the English IEEE bibliography (D-m5b-06)", "; ".join(heb[:3]))
+    bare = []
+    for p in txt_units():
+        for n, line in enumerate(body(p).splitlines(), 1):
+            for m in re.finditer(r'"[A-Za-z][^"֐-׿]*[?!.:]"', line):
+                if not line[:m.start()].endswith("[LTR:"):
+                    bare.append(f"{p.name}:{n} {m[0][:30]}")
+    (r.ok if not bare else r.fail)("English quotation ending in punctuation is wrapped in [LTR:] (CR-04)", "; ".join(bare[:3]))
     if PDF.exists():
         t = run(["pdftotext", "-enc", "UTF-8", "-f", "9", "-l", "9", str(PDF), "-"]).stdout
         heb = len(re.findall(r"[\u0590-\u05FF]", t))
@@ -118,6 +131,24 @@ def qa_table():
 
 
 # ------------------------------------------------------------------ qa-code
+def experiment_data_agrees(rows, summary, epochs):
+    parsed = [
+        {"epoch": int(row["epoch"]),
+         **{key: float(row[key]) for key in ("train_accuracy", "test_accuracy", "train_loss")}}
+        for row in rows
+    ]
+    if not parsed or [row["epoch"] for row in parsed] != list(range(1, epochs + 1)):
+        return False
+    gaps = [row["train_accuracy"] - row["test_accuracy"] for row in parsed]
+    best = max(parsed, key=lambda row: (row["test_accuracy"], -row["epoch"]))
+    return (
+        parsed[-1] == summary["final_epoch"]
+        and best == summary["max_test_accuracy"]
+        and round(gaps[-1], 4) == summary["final_gap"]
+        and round(max(gaps), 4) == summary["max_gap"]
+    )
+
+
 def qa_code(rerun=False):
     r = Report("qa-code")
     for f in list((ROOT / "python").glob("*.py")) + list((ROOT / "scripts").glob("*.py")):
@@ -130,12 +161,15 @@ def qa_code(rerun=False):
     (r.ok if re.search(r"partial_fit\(X_tr_s", src) and "partial_fit(X_te" not in src else r.fail)(
         "model never fitted on the test split")
     s = json.loads((ROOT / "python" / "data" / "digits_summary.json").read_text(encoding="utf-8"))
-    rows = list(csv.DictReader((ROOT / "python" / "data" / "digits_accuracy.csv").open(encoding="utf-8")))
-    last = rows[-1]
-    same = (float(last["test_accuracy"]) == s["final_epoch"]["test_accuracy"] and len(rows) == cfg["epochs"])
-    (r.ok if same else r.fail)("summary JSON consistent with CSV", f"{len(rows)} epochs")
-    fig = ROOT / "assets" / "charts" / "fig5_1_accuracy.pdf"
     csvp = ROOT / "python" / "data" / "digits_accuracy.csv"
+    with csvp.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    try:
+        same = experiment_data_agrees(rows, s, cfg["epochs"])
+    except (KeyError, TypeError, ValueError):
+        same = False
+    (r.ok if same else r.fail)("CSV epoch order, final/best scores, loss and gaps agree with summary", f"{len(rows)} epochs")
+    fig = ROOT / "assets" / "charts" / "fig5_1_accuracy.pdf"
     (r.ok if fig.exists() and fig.stat().st_mtime >= csvp.stat().st_mtime else r.fail)("figure 5.1 newer than its CSV")
     if rerun:
         tmp = Path(tempfile.mkdtemp())
@@ -143,8 +177,12 @@ def qa_code(rerun=False):
             shutil.copytree(ROOT / "python", tmp / "python", ignore=shutil.ignore_patterns("data", "__pycache__"))
             (tmp / "assets" / "charts").mkdir(parents=True)
             res = run([sys.executable, "-c", "import sys; sys.path.insert(0,'python'); import generate_chart as g; g.run()"], cwd=tmp)
-            new = (tmp / "python" / "data" / "digits_accuracy.csv").read_text(encoding="utf-8")
-            (r.ok if new == csvp.read_text(encoding="utf-8") else r.fail)("experiment reproducible (re-run, byte-identical CSV)", res.stderr[-200:])
+            output = tmp / "python" / "data" / "digits_accuracy.csv"
+            if res.returncode or not output.is_file():
+                r.fail("experiment re-run produced CSV", f"exit {res.returncode}: {res.stderr[-200:]}")
+            else:
+                same = output.read_bytes() == csvp.read_bytes()
+                (r.ok if same else r.fail)("experiment reproducible (re-run, byte-identical CSV)")
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
     return r
@@ -233,6 +271,39 @@ def qa_typeset():
             if re.search(r"\\[A-Za-z]+|_\{|\^\{|\b[A-Za-z]_[A-Za-z0-9]\b|\d\^\d|textbackslash|textasciicircum", l):
                 rawtex.append(f"p{i}: {l.strip()[:50]}")
     (r.ok if not rawtex else r.fail)("no raw TeX markup in the PDF text", "; ".join(rawtex[:4]))
+    # M8 regressions (v1.0.1): a URL never breaks right after its scheme; citations are tied to
+    # the preceding word, so a bare "[36]." cannot open a line or a page.
+    plain = run(["pdftotext", "-enc", "UTF-8", str(PDF), "-"]).stdout
+    # pdftotext joins a broken URL with a space ("https: //osha...", v1.0 entry [60])
+    cut = [m[0] for m in re.finditer(r"https?:/{0,2}\s+/*\S{0,20}", plain)]
+    (r.ok if not cut else r.fail)("no URL broken right after its scheme (D-m5b-06)", "; ".join(cut[:3]))
+    loose = [f"{f.name}:{n}" for f in sorted((ROOT / "latex" / "chapters").glob("*.tex"))
+             for n, l in enumerate(f.read_text(encoding="utf-8").splitlines(), 1)
+             if " \\cite{" in l and not l.startswith("\\figurenote")]
+    (r.ok if not loose else r.fail)("in-text citations tied to the previous word (no widow \"[36].\")", ", ".join(loose[:5]))
+    # M8 review r1: Hebrew inside a monospace path prints reversed (F-01); TXT paragraphs must stay
+    # paragraphs: two consecutive prose lines in generated TeX are merged by LaTeX (F-10, IR-29)
+    gen = sorted((ROOT / "latex" / "chapters").glob("*.tex"))
+    heb_url = [f"{f.name}: {m[0][:30]}" for f in gen
+               for m in re.finditer(r"\\nolinkurl\{[^}]*[\u0590-\u05FF][^}]*\}", f.read_text(encoding="utf-8"))]
+    (r.ok if not heb_url else r.fail)("no Hebrew inside \\nolinkurl paths (F-01)", "; ".join(heb_url[:3]))
+    merged = []
+    for f in gen:
+        ls = f.read_text(encoding="utf-8").splitlines()
+        merged += [f"{f.name}:{n}" for n in range(1, len(ls))
+                   if all(re.match(r"[\u0590-\u05FF$\"(]", x) and " & " not in x   # table rows are not prose
+                          for x in (ls[n - 1], ls[n]))]
+    (r.ok if not merged else r.fail)("TXT paragraph breaks kept in generated TeX (F-10)", ", ".join(merged[:5]))
+    # M8, F-15: near-empty chapter-end pages (layout.py fixes them by tightening; any that remain at
+    # the maximum level are reported, not hidden). WARN, because the remedy is a design decision.
+    toc = (ROOT / "main.toc").read_text(encoding="utf-8", errors="replace") if (ROOT / "main.toc").exists() else ""
+    starts = [int(p) for p in re.findall(r"\\contentsline \{chapter\}\{[^\n]*?\}\{(\d+)\}\{", toc)]
+    sparse = []
+    for a, b in zip(starts, starts[1:]):
+        last = b - 1
+        if last > a and len([l for l in full[last - 1].splitlines() if l.strip()]) < 14:
+            sparse.append(str(last))
+    (r.ok if not sparse else r.warn)("no near-empty chapter-end page (< 14 lines)", "pages " + ", ".join(sparse) if sparse else "")
     (r.ok if pages >= MIN_PAGES else r.fail)(f"at least {MIN_PAGES} pages", f"{pages} pages")
     ph = [p.name for p in txt_units() if re.search(r"\[ממתין", body(p))]
     (r.ok if not ph else r.fail)("no placeholders in TXT sources", ", ".join(ph))

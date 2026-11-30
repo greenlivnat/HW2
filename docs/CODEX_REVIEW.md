@@ -10,7 +10,7 @@ Baseline `0d5a0ad11e1b3216792b98892ee0f163cf390c1c`, branch `liat/assignment02-c
 | CR-01 | Medium | Chapter 7 line 13 uses percent for an absolute decline | State ~19 percentage points and identify the single outside-frontier task. [Primary study ?5.2](https://doi.org/10.1287/orsc.2025.21838) |
 | CR-02 | Medium | Chapter 7 line 26 leaves the 51% population ambiguous | Identify GPT Base and the independent 57-problem probe. [PNAS study](https://doi.org/10.1073/pnas.2422633122) |
 | CR-03 | Medium | Chapter 4 line 44 describes only prior positions | Include the current position and explain next-token prediction. [Transformer ?3.1](https://arxiv.org/html/1706.03762) |
-| CR-04 | Low | Printed p.8 has a displaced question mark in an English quote | Enclose the entire English question in an LTR span and verify in a fresh render. [Baseline screenshot](../screenshots/03_chapter_opener.png) |
+| CR-04 | Low | Printed p.8 has a displaced question mark in an English quote | Enclose the entire English question in an LTR span and verify in a fresh render. [Baseline screenshot](../screenshots/v1.0/03_chapter_opener.png) |
 | CR-05 | Medium | Chapter 5 conflates error and gap. Image stratification cannot establish writer independence | Define error and gap separately. Preserve the fixed experiment and state its population limit. [UCI dataset](https://doi.org/10.24432/C50P49) |
 | CR-06 | Medium | Legacy QA accepts reordered epochs and altered final training accuracy | Reject both mutations and accept the stored valid series. |
 
@@ -39,7 +39,7 @@ Recovery Detector assignment, verbatim: ?Independent final Detector. Review actu
 | CR-01 | Single outside-frontier task, approximately 19 percentage points | Detector source pass |
 | CR-02 | GPT Base probe, 57 exercises, ten reset queries per exercise | Detector source pass |
 | CR-03 | Current and preceding input positions can attend under causal masking | Detector source pass |
-| CR-04 | Explicit full English quotation span, including question mark | Converter test passes. [Baseline p.8](../screenshots/03_chapter_opener.png). Corrected printed page unverified |
+| CR-04 | Explicit full English quotation span, including question mark | Converter test passes. [Baseline p.8](../screenshots/v1.0/03_chapter_opener.png). Corrected printed page unverified |
 | CR-05 | Error and gap separated, no established writer-level disjointness | Detector source pass. Original scores preserved |
 | CR-06 | Ordered epoch series and recomputed summary metadata | Valid data accepted. Reordered epochs, altered final training accuracy, wrong max gap and wrong best epoch rejected |
 
