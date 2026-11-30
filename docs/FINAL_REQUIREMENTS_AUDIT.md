@@ -1,6 +1,6 @@
 # FINAL REQUIREMENTS AUDIT: מטלה 02 (LIATLVNT), גרסה v1.0.1
 
-> **עודכן:** 2026-11-30, ענף `livnat/final-academic-remediation`. כל שורה נבדקה מול הקובץ או ה-commit שמצוין בה. מצב "לאחר תיקון" נמדד על הבנייה האחרונה: 45 עמודים, ‏qa-super ‏102/0/0, ‏unittest 19/19.
+> **עודכן:** 2026-11-30, ענף `livnat/final-academic-remediation`. כל שורה נבדקה מול הקובץ או ה-commit שמצוין בה. מצב "לאחר תיקון" נמדד על הבנייה האחרונה: 45 עמודים, ‏qa-super ‏102 PASS, ‏1 WARN, ‏0 FAIL, ‏unittest 19/19.
 
 ## מקורות הדרישות, ומה אפשר לאמת
 | קוד | מקור | זמינות |

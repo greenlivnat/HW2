@@ -367,6 +367,12 @@
  },
  {
   "skill": "qa-typeset",
+  "status": "WARN",
+  "check": "no near-empty chapter-end page (< 14 lines)",
+  "detail": "pages 19"
+ },
+ {
+  "skill": "qa-typeset",
   "status": "PASS",
   "check": "at least 25 pages",
   "detail": "45 pages"

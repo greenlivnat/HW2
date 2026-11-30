@@ -62,6 +62,11 @@ def main():
         print("layout_tight.tex updated:", sorted(new_tight), "level 2:", sorted(new_tighter))
         sys.exit(1)
     print("layout stable:", sorted(tight), "level 2:", sorted(tighter))
+    # M8, F-15: a chapter already at level 2 whose end page is still sparse cannot be fixed by
+    # tightening without cramping the text; say so instead of a silent "stable" (qa-typeset WARNs).
+    left = sorted(u for u in sparse if u in tighter)
+    if left:
+        print("WARNING: sparse chapter end remains at the maximum level:", left)
 
 
 if __name__ == "__main__":

@@ -1,8 +1,8 @@
-# דוח qa-super (2026-11-30 20:00)
+# דוח qa-super (2026-11-30 20:13)
 
 > נוצר על ידי `python scripts/qa.py super`. כל שורה היא בדיקה דטרמיניסטית.
 
-**PASS 102 · WARN 0 · FAIL 0**
+**PASS 102 · WARN 1 · FAIL 0**
 
 | Skill | מצב | בדיקה | פירוט |
 |---|---|---|---|
@@ -67,6 +67,7 @@
 | qa-typeset | PASS | in-text citations tied to the previous word (no widow "[36].") |  |
 | qa-typeset | PASS | no Hebrew inside \nolinkurl paths (F-01) |  |
 | qa-typeset | PASS | TXT paragraph breaks kept in generated TeX (F-10) |  |
+| qa-typeset | WARN | no near-empty chapter-end page (< 14 lines) | pages 19 |
 | qa-typeset | PASS | at least 25 pages | 45 pages |
 | qa-typeset | PASS | no placeholders in TXT sources |  |
 | qa-typeset | PASS | no placeholders in generated TeX |  |

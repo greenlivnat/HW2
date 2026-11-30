@@ -294,6 +294,16 @@ def qa_typeset():
                    if all(re.match(r"[\u0590-\u05FF$\"(]", x) and " & " not in x   # table rows are not prose
                           for x in (ls[n - 1], ls[n]))]
     (r.ok if not merged else r.fail)("TXT paragraph breaks kept in generated TeX (F-10)", ", ".join(merged[:5]))
+    # M8, F-15: near-empty chapter-end pages (layout.py fixes them by tightening; any that remain at
+    # the maximum level are reported, not hidden). WARN, because the remedy is a design decision.
+    toc = (ROOT / "main.toc").read_text(encoding="utf-8", errors="replace") if (ROOT / "main.toc").exists() else ""
+    starts = [int(p) for p in re.findall(r"\\contentsline \{chapter\}\{[^\n]*?\}\{(\d+)\}\{", toc)]
+    sparse = []
+    for a, b in zip(starts, starts[1:]):
+        last = b - 1
+        if last > a and len([l for l in full[last - 1].splitlines() if l.strip()]) < 14:
+            sparse.append(str(last))
+    (r.ok if not sparse else r.warn)("no near-empty chapter-end page (< 14 lines)", "pages " + ", ".join(sparse) if sparse else "")
     (r.ok if pages >= MIN_PAGES else r.fail)(f"at least {MIN_PAGES} pages", f"{pages} pages")
     ph = [p.name for p in txt_units() if re.search(r"\[ממתין", body(p))]
     (r.ok if not ph else r.fail)("no placeholders in TXT sources", ", ".join(ph))
