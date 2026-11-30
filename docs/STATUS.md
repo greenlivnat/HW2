@@ -21,7 +21,7 @@
 | W5 בנייה, QA, רגרסיה, שחזור | ✅ 45 עמ', ‏qa-super 102/0/0, ‏unittest 19/19, ‏CSV זהה בית אחר בית, ‏preflight; פרטיות: אין סודות ואין מיילים בקבצים, ו-16 צילומים נבדקו | `agents/runs/qa/` |
 | W6 ביקורת עצמאית (reviewer-agent אחד) וסבב תיקון אחד לכל היותר | ✅ ‏r1 ‏82 REVISE ← תיקונים (IR-29 ועוד) ← r2 ‏88 REVISE ← ‏F-16 תוקן (fixer r2), ‏F-15 מנומק | `docs/FINAL_INDEPENDENT_REVIEW.md` |
 | W7 תיעוד: README, ‏COLLABORATION, ‏FINAL_REQUIREMENTS_AUDIT, ‏CHANGELOG, ‏PRD 1.7, ‏PLAN, ‏TODO, ‏PROMPT_HISTORY 019, ‏IR-24 עד IR-28 | ✅ (FINAL_SUBMISSION_AUDIT אחרי W6) | |
-| W8 החלטת GO/NO-GO; ‏`releases/book_v1.0.1.pdf` רק אחרי כל השערים; merge, תגית ו-Release רק באישור | ✅ **GO** (`docs/FINAL_SUBMISSION_AUDIT.md`), ‏PDF ‏`767753b8…`, 45 עמ'. **ממתין לאדם:** ‏H1 PR (לבנת), ‏H2 ביקורת ו-pull (ליאת), ‏H3 אישור מיזוג, תגית ו-Release, ‏H4 דוח מודל | |
+| W8 החלטת GO/NO-GO; ‏`releases/book_v1.0.1.pdf` רק אחרי כל השערים; merge, תגית ו-Release רק באישור | ✅ **GO** (`docs/FINAL_SUBMISSION_AUDIT.md`), ‏PDF ‏`767753b8…`, 45 עמ'. **פורסם:** ‏PR #2 מוזג (`a438e5d`), תגית v1.0.1, ‏Release (Latest). ההורדה אומתה: SHA-256 זהה, 45 עמ'. **נותר לאדם:** ‏H2 (ביקורת ליאת על PR #2 ו-`git pull`), ‏H4 (דוח מודל) | |
 
 ## 00. נקודת התאוששות: M5B + M6 (הושלם, 2026-11-20)
 > הבקשה: רשומה 011 ב-`docs/PROMPT_HISTORY.md` (תיקוני ביקורת חיצונית של ChatGPT, נספח, README, תגיות, CHANGELOG). **סוכן אחד בכל רגע, סבב Detector/Fixer אחד, בלי push.** אחרי ניתוק: מתחילים מהחבילה הראשונה שלא סומנה ✅.
