@@ -556,13 +556,13 @@ commit מקומי ותגית **v0.95**. בלי push. ‏v1.0 ו-M7 רק באיש
 - commit התיעוד הזה נוסף אחרי התגית v1.0. התגית מצביעה על גרסת ההגשה, וה-commit הזה מתעד רק את ההעלאה.
 
 
-## 15 ? Codex continuation after execution helper recovery (2026-11-27)
+## 15 — Codex continuation after execution helper recovery (2026-11-27)
 
 - [Verbatim recovery prompt](../prompts/15_codex_recovery.txt).
 - [Agent instructions, outcomes and verification](CODEX_REVIEW.md). The original comprehensive Codex prompt remains in the conversation. This repository contains the recovery prompt verbatim and the review summaries as summaries.
 
 
-## 16 ? Final build, quality verification and autonomous completion
+## 16 — Final build, quality verification and autonomous completion
 
 [Summary of the final-build user instruction](../prompts/16_codex_final_build_summary.txt). The exact instruction remains in the conversation. [Verbatim independent follow-up Detector assignment and results](CODEX_REVIEW.md).
 
@@ -575,3 +575,22 @@ The original session supplied the verbatim [initial assignment](../prompts/15a_c
 ## 18. Hebrew README compliance
 
 [Verbatim user instruction](../prompts/18_codex_hebrew_readme.txt). Liat asked Codex to meet the lecturer's Hebrew README requirement without changing the original book, and authorized a documentation follow-up on the existing PR branch. The added English section became numbered Hebrew section 14, retaining its findings, figures, citations, QA counts, and caveats. The collaboration log and status now distinguish the recorded first publication from the earlier blocked attempts.
+
+
+## רשומה 019 (M8): תיקון אקדמי סופי, שילוב הביקורת של ליאת ו-v1.0.1 (2026-11-30)
+- **הפרומפט, כלשונו:** [`prompts/19_final_academic_remediation.txt`](../prompts/19_final_academic_remediation.txt) ("FINAL MASTER PROMPT"). המספור ממשיך את רשומות 15 עד 18 של ליאת.
+- **סביבה:** ‏Claude Code CLI, הסביבה המקורית שבה נבנה v1.0. ענף `livnat/final-academic-remediation` מ-`9be9026`.
+- **הפעלות סוכנים (אחת בכל רגע), כל אחת עם פרומפט מלא ופלט גולמי:**
+  | הפעלה | קובץ | תוצאה |
+  |---|---|---|
+  | research-agent r1 | `agents/runs/research_m8_r1.md` | ‏CR-02 ו-CR-03 אושרו. ב-CR-01 וב-CR-05 תוקן הייחוס. 3 מקורות חדשים. ביקורת פרק 7: ‏MEDIUM אחד ו-9 LOW |
+  | writer-agent r1 | `agents/runs/writer_m8_r1.md` | פרקים 3, 5 ו-7 |
+  | writer-agent r2 (והמשך) | `agents/runs/writer_m8_r2.md` | סעיף נ.8 בנספח, ועדכון מספרים |
+  | fixer-agent r1 (והמשך) | `agents/runs/fixer_m8_r1.md` | ‏`[LTR:]` בנספח (תפס qa-BiDi). מספר הרשומות ביומן |
+  | reviewer-agent (ביקורת סופית) | `agents/runs/reviewer_m8_final_r1.md` | ראו `docs/FINAL_INDEPENDENT_REVIEW.md` |
+- **עבודת סוכן-העל (כלים דטרמיניסטיים):** ‏CLS 1.3.0, ממיר, bib, ‏QA ובדיקות רגרסיה, ‏preflight, גיליונות קשר, ביקורת ציטוטים, תיעוד.
+- **החלטות שלא נאמרו במפורש בפרומפט:**
+  - הטלאי של ליאת הוחל כלשונו לפני כל תיקון, כדי שהפער בין ההצעה לבין התוצאה יהיה גלוי ב-`git diff`.
+  - שורה אחת בבדיקה שלה עודכנה (מירכאות אנגליות), והמקור נשמר.
+  - צילומי v1.0 נשמרו ב-`screenshots/v1.0/`, כי ההפניות של ליאת נשענות עליהם.
+  - ‏v1.0.1 ולא v1.1: תיקוני דיוק בלבד.

@@ -35,3 +35,17 @@ latex/aibook.cls + main.tex ──latexmk (LuaLaTeX + biber)─────┴�
 
 ## כללי עבודה
 סוכן אחד בכל רגע; מודל חסכוני (sonnet) לכתיבה, איתור ותיקון; נקודת התאוששות ב-STATUS אחרי כל חבילה; commit מקומי בלבד.
+
+## M8: תיקון אקדמי סופי ו-v1.0.1 (2026-11-30)
+| שלב | מבצע | תוצר |
+|---|---|---|
+| שילוב הטלאי של ליאת כלשונו (PR #1 כבר מוזג) | Orchestrator | commit `58fa427` |
+| אימות ההצעות מול מקורות ראשוניים, וביקורת פרק 7 | research-agent | `agents/runs/research_m8_r1.md` |
+| תיקון פרקים 3, 5 ו-7 | writer-agent r1 | `agents/runs/writer_m8_r1.md` |
+| עדכון הנספח (D13) | writer-agent r2 | `agents/runs/writer_m8_r2.md` |
+| ליקויים שיטתיים: CLS 1.3.0, ממיר, bib, preflight, בדיקות רגרסיה | Orchestrator | commits `ed8d59d`, ‏`62ebda1` |
+| ליקוי ש-QA תפס בטקסט החדש | fixer-agent r1 | `agents/runs/fixer_m8_r1.md` |
+| ביקורת עצמאית סופית | reviewer-agent | `docs/FINAL_INDEPENDENT_REVIEW.md` |
+| החלטת GO/NO-GO, ואחריה PR, מיזוג, תגית ו-Release (רק באישור) | Orchestrator והמחברות | `docs/FINAL_SUBMISSION_AUDIT.md` |
+
+כללים: סוכן אחד בכל רגע; commit לכל תחום; נקודת התאוששות ב-`docs/STATUS.md` §000.

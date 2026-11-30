@@ -1,7 +1,7 @@
 # STATUS: מצב הפרויקט והמשך עבודה
 
 > **מטרת הקובץ:** לאפשר המשך עבודה בסשן חדש של Claude Code בלי לאבד מידע.
-> **עודכן:** 2026-11-20. ✅ **הפרויקט הושלם: v1.0.** הספר (43 עמודים, זהה ל-v0.95) אושר להגשה אחרי ביקורת חיצונית סופית. M7: ההיסטוריה והתגיות הועלו ל-https://github.com/greenlivnat/HW2 (ראו רשומה 012).
+> **עודכן:** 2026-11-30: ‏M8 (v1.0.1) בתהליך, ראו §000. קודם לכן: ✅ **v1.0.** הספר (43 עמודים, זהה ל-v0.95) אושר להגשה אחרי ביקורת חיצונית סופית. M7: ההיסטוריה והתגיות הועלו ל-https://github.com/greenlivnat/HW2 (ראו רשומה 012).
 > **בתחילת סשן חדש קוראים לפי הסדר:**
 > 1. `CLAUDE.md`
 > 2. הקובץ הזה
@@ -15,12 +15,12 @@
 |---|---|---|
 | W0 סביבה ו-Git: PR #1 כבר מוזג (`9be9026`); main קודם ב-fast-forward; ענף עבודה; בנייה בסיסית זהה ל-v1.0 (md5 של הטקסט זהה, 43 עמ', QA 91/0/0 בלי `--rerun`) | ✅ | |
 | W1 שילוב הטלאי של ליאת (SHA-256 `4967eece…`, הוחל מה-blob ב-Git בגלל `core.autocrlf`), כולל בדיקות הרגרסיה שלה (5/5) | ✅ | `chapters/`, `scripts/{txt2tex,qa}.py`, `scripts/test_codex_regressions.py` |
-| W2 research-agent: אימות CR-01, CR-02, CR-03, CR-05 (סתירות בין הטלאי לרשומות המקורות), ביקורת מספרים בפרק 7 | ⏳ | `agents/runs/research_m8_r1.md` |
-| W3 writer-agent: תיקון הטקסט לפי W2 | ⏳ | |
-| W4 עימוד וכלים: נוסחאות ארוכות (D-m5b-03), ‏URL ב-[60] (D-m5b-06), ביקורת חזותית מלאה | ⏳ | |
-| W5 בנייה, QA, רגרסיה, שחזור | ⏳ | |
+| W2 research-agent: אימות CR-01, CR-02, CR-03, CR-05 (סתירות בין הטלאי לרשומות המקורות), ביקורת מספרים בפרק 7 | ✅ שתי הצעות אושרו, בשתיים תוקן הייחוס; S-ch05-14, ‏S-ch07-14, ‏S-ch07-15 | `agents/runs/research_m8_r1.md` |
+| W3 writer-agent: תיקון הטקסט לפי W2; r2: הנספח (D13); fixer r1: ‏`[LTR:]` בנספח, שנתפס ב-QA | ✅ | `agents/runs/{writer_m8_r1,writer_m8_r2,fixer_m8_r1}.md` |
+| W4 עימוד וכלים: נוסחאות ארוכות (D-m5b-03), ‏URL ב-[60] (D-m5b-06), ביקורת חזותית מלאה | ✅ ‏CLS 1.3.0, ‏make_bib, ממיר; גיליונות קשר | commit `ed8d59d` |
+| W5 בנייה, QA, רגרסיה, שחזור | ✅ 44 עמ', ‏qa-super 100/0/0, ‏unittest 14/14, ‏CSV זהה בית אחר בית, ‏preflight; פרטיות: אין סודות ואין מיילים בקבצים, ו-16 צילומים נבדקו | `agents/runs/qa/` |
 | W6 ביקורת עצמאית (reviewer-agent אחד) וסבב תיקון אחד לכל היותר | ⏳ | `docs/FINAL_INDEPENDENT_REVIEW.md` |
-| W7 תיעוד: README, ‏COLLABORATION, ‏FINAL_REQUIREMENTS_AUDIT, ‏FINAL_SUBMISSION_AUDIT, ‏CHANGELOG ועוד | ⏳ | |
+| W7 תיעוד: README, ‏COLLABORATION, ‏FINAL_REQUIREMENTS_AUDIT, ‏CHANGELOG, ‏PRD 1.7, ‏PLAN, ‏TODO, ‏PROMPT_HISTORY 019, ‏IR-24 עד IR-28 | ✅ (FINAL_SUBMISSION_AUDIT אחרי W6) | |
 | W8 החלטת GO/NO-GO; ‏`releases/book_v1.0.1.pdf` רק אחרי כל השערים; merge, תגית ו-Release רק באישור | ⏳ | |
 
 ## 00. נקודת התאוששות: M5B + M6 (הושלם, 2026-11-20)
