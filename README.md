@@ -14,14 +14,16 @@
   <img src="screenshots/06_experiment_chart.png" width="23%" alt="פרק 5: תוצאות הניסוי">
 </p>
 
-> ✅ **הפרויקט הושלם: גרסה v1.0 (2026-11-20).** הספר אושר להגשה אחרי ביקורת חיצונית סופית של v0.95 ב-ChatGPT.
+> **גרסה v1.0.1 (2026-11-30): ספר מתוקן שנבנה ונבדק בפועל.** הגרסה משלבת את הביקורת העצמאית של ליאת ב-Codex ([PR #1](https://github.com/greenlivnat/HW2/pull/1)), אחרי שכל הצעה בה אומתה מול המקור הראשוני. כל מה שהשתנה מאז v1.0 מפורט ב[סעיף 15](#15-גרסה-v101-מהביקורת-העצמאית-לספר-מתוקן). גרסה v1.0, שהוגשה ב-2026-11-20, נשמרת כפי שהיא ב-[`releases/book_v1.0.pdf`](releases/book_v1.0.pdf).
 
 | | |
 |---|---|
 | 📕 הספר | [`book.pdf`](book.pdf) (גרסה נוכחית), גרסאות קודמות ב-[`releases/`](releases/) |
+| ✅ ביקורת סופית | [`docs/FINAL_SUBMISSION_AUDIT.md`](docs/FINAL_SUBMISSION_AUDIT.md) · [`docs/FINAL_INDEPENDENT_REVIEW.md`](docs/FINAL_INDEPENDENT_REVIEW.md) · [`docs/FINAL_REQUIREMENTS_AUDIT.md`](docs/FINAL_REQUIREMENTS_AUDIT.md) |
+| 🤝 עבודה משותפת | [`docs/COLLABORATION.md`](docs/COLLABORATION.md) |
 | 🧭 סטטוס | [`docs/STATUS.md`](docs/STATUS.md) |
 | 📜 שינויים | [`CHANGELOG.md`](CHANGELOG.md) |
-| 🧯 תקלות | [`docs/INCIDENTS.md`](docs/INCIDENTS.md) (IR-01 עד IR-19) |
+| 🧯 תקלות | [`docs/INCIDENTS.md`](docs/INCIDENTS.md) (IR-01 עד IR-28) |
 | 📦 תיעוד חיצוני | [`docs/external/ai_book_documentation/`](docs/external/ai_book_documentation/) (ChatGPT, תהליך וגרסאות קודמות) |
 
 ---
@@ -125,10 +127,16 @@ ai_book_starter/
 ```
 
 ## 6. התקנה והידור
-**דרישות:** Python 3.13, ‏TeX Live או MiKTeX עם LuaLaTeX, ‏biber ו-latexmk, ‏poppler-utils (`pdftotext`, ‏`pdfinfo`, ‏`pdftoppm`), והגופן **Assistant** (רישיון OFL).
+**דרישות:** Python 3.11 ומעלה (נבנה ב-3.13.2), ‏TeX Live או MiKTeX עם LuaLaTeX, ‏biber ו-latexmk (ב-Windows גם Perl, למשל Strawberry Perl), ‏poppler-utils (`pdftotext`, ‏`pdfinfo`, ‏`pdftoppm`, ‏`pdffonts`), והגופן **Assistant** (רישיון OFL, מ-Google Fonts).
+
+**הקמה במחשב חדש:**
+1. מתקינים את הגופן Assistant **לכל המשתמשים**, ומריצים `luaotfload-tool --update`.
+2. מתקינים את TeX. ב-MiKTeX: מפעילים את MiKTeX Console פעם אחת, מחוץ לכל ארגז חול, ומעדכנים חבילות.
+3. `python -m pip install -r requirements.txt`
+4. **`python scripts/preflight.py`**: בודק את כל הכלים, מהדר מסמך LuaLaTeX קטן עם Assistant, ובודק ש-Matplotlib מוצא את הגופן. מתחילים לבנות רק כשהפלט הוא `READY`.
 
 ```bash
-python -m pip install -r requirements.txt
+python scripts/preflight.py             # בדיקת סביבה לפני בנייה ראשונה (IR-27)
 python scripts/build.py                 # גרפים → bib → TXT→TeX → LuaLaTeX+biber → book.pdf → QA
 python scripts/build.py --experiment    # כולל הרצה מחדש של הניסוי
 python scripts/qa.py super              # כל בדיקות האיכות → agents/runs/qa/qa_report.md
@@ -136,6 +144,21 @@ python scripts/screenshots.py           # צילומי מסך מעודכנים �
 latexmk main.tex                        # הידור בלבד (LuaLaTeX, לפי .latexmkrc)
 ```
 ב-Windows מריצים `python`, ולא `py`.
+
+```bash
+python scripts/contact_sheet.py         # כל עמודי הספר בגיליונות קשר, לבדיקה חזותית (build_logs/contact/)
+cd scripts && python -m unittest test_m8_regressions test_codex_regressions   # בדיקות רגרסיה (14)
+```
+
+**תקלות נפוצות ופתרונן:**
+| תסמין | סיבה | פתרון |
+|---|---|---|
+| ‏LuaLaTeX נכשל ביצירת `lualatex.fmt`, או מופיע "Windows error 5" / "access denied" | ה-TeX לא מורשה לכתוב לפרופיל המשתמש או ל-registry (למשל בתוך ארגז חול). כך נכשלה הבנייה בביקורת של ליאת (IR-20, ‏IR-27) | מריצים פעם אחת `lualatex --version`, וב-MiKTeX גם `initexmf --dump=lualatex`, כמשתמש רגיל ומחוץ לארגז החול |
+| ‏Matplotlib: ‏"findfont: Font family 'Assistant' not found" | הגופן לא מותקן, או שמטמון הגופנים ישן | מתקינים את Assistant, מוחקים את מטמון Matplotlib (`matplotlib.get_cachedir()`) ומריצים שוב |
+| ההידור הסתיים בהצלחה אבל ה-PDF ריק | סדר הטעינה של חבילות LaTeX (IR-01) | לא עורכים את סדר ה-`RequirePackage` ב-`latex/aibook.cls` |
+| `[FAILED] latex: timed out after 300s` | תקיעה לסירוגין ברמת המערכת (IR-19, ‏IR-28) | מריצים את `build.py` שוב פעם אחת. אם זה חוזר, מריצים `latexmk -g main.tex` ובודקים את `main.log` |
+| `git apply` נכשל על טלאי תקין | המרת סופי שורות (`core.autocrlf`, ‏IR-24) | ‏`.gitattributes` כבר מטפל בזה. בעותק ישן מחילים מה-blob: `git show HEAD:<path> \| git apply` |
+| ‏`make_bib.py` נעצר: "Hebrew left in references.bib" | הערה בעברית ברשומה של מקור באנגלית | מוסיפים תרגום ל-`HEBREW_NOTES` ב-`scripts/make_bib.py` |
 
 ## 7. צילומי מסך
 | | | |
