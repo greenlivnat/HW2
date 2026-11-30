@@ -118,6 +118,24 @@ def qa_table():
 
 
 # ------------------------------------------------------------------ qa-code
+def experiment_data_agrees(rows, summary, epochs):
+    parsed = [
+        {"epoch": int(row["epoch"]),
+         **{key: float(row[key]) for key in ("train_accuracy", "test_accuracy", "train_loss")}}
+        for row in rows
+    ]
+    if not parsed or [row["epoch"] for row in parsed] != list(range(1, epochs + 1)):
+        return False
+    gaps = [row["train_accuracy"] - row["test_accuracy"] for row in parsed]
+    best = max(parsed, key=lambda row: (row["test_accuracy"], -row["epoch"]))
+    return (
+        parsed[-1] == summary["final_epoch"]
+        and best == summary["max_test_accuracy"]
+        and round(gaps[-1], 4) == summary["final_gap"]
+        and round(max(gaps), 4) == summary["max_gap"]
+    )
+
+
 def qa_code(rerun=False):
     r = Report("qa-code")
     for f in list((ROOT / "python").glob("*.py")) + list((ROOT / "scripts").glob("*.py")):
@@ -130,12 +148,15 @@ def qa_code(rerun=False):
     (r.ok if re.search(r"partial_fit\(X_tr_s", src) and "partial_fit(X_te" not in src else r.fail)(
         "model never fitted on the test split")
     s = json.loads((ROOT / "python" / "data" / "digits_summary.json").read_text(encoding="utf-8"))
-    rows = list(csv.DictReader((ROOT / "python" / "data" / "digits_accuracy.csv").open(encoding="utf-8")))
-    last = rows[-1]
-    same = (float(last["test_accuracy"]) == s["final_epoch"]["test_accuracy"] and len(rows) == cfg["epochs"])
-    (r.ok if same else r.fail)("summary JSON consistent with CSV", f"{len(rows)} epochs")
-    fig = ROOT / "assets" / "charts" / "fig5_1_accuracy.pdf"
     csvp = ROOT / "python" / "data" / "digits_accuracy.csv"
+    with csvp.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    try:
+        same = experiment_data_agrees(rows, s, cfg["epochs"])
+    except (KeyError, TypeError, ValueError):
+        same = False
+    (r.ok if same else r.fail)("CSV epoch order, final/best scores, loss and gaps agree with summary", f"{len(rows)} epochs")
+    fig = ROOT / "assets" / "charts" / "fig5_1_accuracy.pdf"
     (r.ok if fig.exists() and fig.stat().st_mtime >= csvp.stat().st_mtime else r.fail)("figure 5.1 newer than its CSV")
     if rerun:
         tmp = Path(tempfile.mkdtemp())
@@ -143,8 +164,12 @@ def qa_code(rerun=False):
             shutil.copytree(ROOT / "python", tmp / "python", ignore=shutil.ignore_patterns("data", "__pycache__"))
             (tmp / "assets" / "charts").mkdir(parents=True)
             res = run([sys.executable, "-c", "import sys; sys.path.insert(0,'python'); import generate_chart as g; g.run()"], cwd=tmp)
-            new = (tmp / "python" / "data" / "digits_accuracy.csv").read_text(encoding="utf-8")
-            (r.ok if new == csvp.read_text(encoding="utf-8") else r.fail)("experiment reproducible (re-run, byte-identical CSV)", res.stderr[-200:])
+            output = tmp / "python" / "data" / "digits_accuracy.csv"
+            if res.returncode or not output.is_file():
+                r.fail("experiment re-run produced CSV", f"exit {res.returncode}: {res.stderr[-200:]}")
+            else:
+                same = output.read_bytes() == csvp.read_bytes()
+                (r.ok if same else r.fail)("experiment reproducible (re-run, byte-identical CSV)")
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
     return r

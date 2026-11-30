@@ -8,6 +8,21 @@
 > 3. `agents/orchestrator_agent.md`
 > 4. `docs/PRD.md` (גרסה 1.2) ו-`docs/OUTLINE.md`
 
+## 000. נקודת התאוששות: M8, תיקון אקדמי סופי לקראת v1.0.1 (בתהליך, מ-2026-11-30)
+> הבקשה: רשומה 013 ב-`docs/PROMPT_HISTORY.md` ("FINAL MASTER PROMPT", ‏`prompts/19_final_academic_remediation.txt`). ענף: `livnat/final-academic-remediation`, מבוסס על `9be9026` (main אחרי מיזוג PR #1 של ליאת). **סוכן אחד בכל רגע, בלי push ל-main, בלי תגית ובלי merge ללא אישור אנושי.** אחרי ניתוק: בודקים `git status` ו-`git log`, וממשיכים מהחבילה הראשונה שלא סומנה ✅.
+
+| חבילה | מצב | תוצרים |
+|---|---|---|
+| W0 סביבה ו-Git: PR #1 כבר מוזג (`9be9026`); main קודם ב-fast-forward; ענף עבודה; בנייה בסיסית זהה ל-v1.0 (md5 של הטקסט זהה, 43 עמ', QA 91/0/0 בלי `--rerun`) | ✅ | |
+| W1 שילוב הטלאי של ליאת (SHA-256 `4967eece…`, הוחל מה-blob ב-Git בגלל `core.autocrlf`), כולל בדיקות הרגרסיה שלה (5/5) | ✅ | `chapters/`, `scripts/{txt2tex,qa}.py`, `scripts/test_codex_regressions.py` |
+| W2 research-agent: אימות CR-01, CR-02, CR-03, CR-05 (סתירות בין הטלאי לרשומות המקורות), ביקורת מספרים בפרק 7 | ⏳ | `agents/runs/research_m8_r1.md` |
+| W3 writer-agent: תיקון הטקסט לפי W2 | ⏳ | |
+| W4 עימוד וכלים: נוסחאות ארוכות (D-m5b-03), ‏URL ב-[60] (D-m5b-06), ביקורת חזותית מלאה | ⏳ | |
+| W5 בנייה, QA, רגרסיה, שחזור | ⏳ | |
+| W6 ביקורת עצמאית (reviewer-agent אחד) וסבב תיקון אחד לכל היותר | ⏳ | `docs/FINAL_INDEPENDENT_REVIEW.md` |
+| W7 תיעוד: README, ‏COLLABORATION, ‏FINAL_REQUIREMENTS_AUDIT, ‏FINAL_SUBMISSION_AUDIT, ‏CHANGELOG ועוד | ⏳ | |
+| W8 החלטת GO/NO-GO; ‏`releases/book_v1.0.1.pdf` רק אחרי כל השערים; merge, תגית ו-Release רק באישור | ⏳ | |
+
 ## 00. נקודת התאוששות: M5B + M6 (הושלם, 2026-11-20)
 > הבקשה: רשומה 011 ב-`docs/PROMPT_HISTORY.md` (תיקוני ביקורת חיצונית של ChatGPT, נספח, README, תגיות, CHANGELOG). **סוכן אחד בכל רגע, סבב Detector/Fixer אחד, בלי push.** אחרי ניתוק: מתחילים מהחבילה הראשונה שלא סומנה ✅.
 

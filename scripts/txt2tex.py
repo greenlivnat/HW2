@@ -7,6 +7,7 @@ Markup (docs/STYLE_GUIDE.md section 5) -> LaTeX:
   five box markers                         -> behindbox / thinkbox / labbox / conceptbox / mythbox
   [נוסחה] ... [/נוסחה]                     -> equation
   $...$ inside a line                      -> inline math, raw LaTeX (a literal dollar sign is not allowed)
+  [LTR:English phrase?]                   -> explicit left-to-right text, including punctuation
   [טבלה X: t] rows "a | b" [/טבלה]          -> table + tabularx (first row = header)
   [איור X: t | ...]                        -> figure (asset from FIGURES below)
   [ממתין ...]                              -> \\placeholder (qa-typeset fails the build on it)
@@ -66,17 +67,18 @@ def label_id(x):
     return x.replace("נ", "A")
 
 
-MATH = re.compile(r"\$([^$\n]+)\$")
+INLINE_RUN = re.compile(r"\$[^$\n]+\$|\[LTR:([^\[\]\n]+)\]")
 
 
 def inline(s):
-    # Inline math "$...$" is passed to LaTeX unescaped (M5B: raw "x_i" / "\sum" leaked into the
-    # PDF as text, page 17 of v0.9). Math is protected by placeholders while the rest is escaped.
-    maths = []
+    # Protect raw inline math and explicitly directed text while converting the surrounding prose.
+    runs = []
+
     def _keep(m):
-        maths.append("$" + m[1] + "$")
-        return f"\x00{len(maths) - 1}\x00"
-    s = MATH.sub(_keep, s)
+        runs.append(r"\textenglish{" + esc(m[1]) + "}" if m[1] is not None else m[0])
+        return f"\x00{len(runs) - 1}\x00"
+
+    s = INLINE_RUN.sub(_keep, s)
     s = esc(s)
     s = CITE.sub(lambda m: r"\cite{" + ",".join(CITE_ALL.findall(m.group(0))) + "}", s)
     # project-document references used by the appendix, e.g. [docs/PROMPT_HISTORY.md, רשומה 002]
@@ -92,7 +94,7 @@ def inline(s):
     s = re.sub(r"(\s)-\s", r"\1--\\ ", s)
     if "[" in s and re.search(r"\[[^\]]*\]", s):
         warnings.append(f"unconverted bracket markup: {s[:80]}")
-    s = re.sub(r"\x00(\d+)\x00", lambda m: maths[int(m[1])], s)
+    s = re.sub(r"\x00(\d+)\x00", lambda m: runs[int(m[1])], s)
     return s
 
 
