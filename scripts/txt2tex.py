@@ -44,6 +44,7 @@ BOXES = {
 }
 CITE = re.compile(r"\[(S-ch\d\d-\d\d)\](?:\s*\[(S-ch\d\d-\d\d)\])*")
 CITE_ALL = re.compile(r"S-ch\d\d-\d\d")
+CITE_TIED = re.compile(r" ?" + CITE.pattern)     # citation plus the single space before it
 warnings = []
 
 
@@ -75,12 +76,17 @@ def inline(s):
     runs = []
 
     def _keep(m):
-        runs.append(r"\textenglish{" + esc(m[1]) + "}" if m[1] is not None else m[0])
+        if m[1] is None:
+            runs.append(m[0])
+        else:   # English typographic quotes inside an LTR run: "x" -> “x” (M8, CR-04 follow-up)
+            runs.append(r"\textenglish{" + esc(re.sub(r'"([^"]*)"', "“\\1”", m[1])) + "}")
         return f"\x00{len(runs) - 1}\x00"
 
     s = INLINE_RUN.sub(_keep, s)
     s = esc(s)
-    s = CITE.sub(lambda m: r"\cite{" + ",".join(CITE_ALL.findall(m.group(0))) + "}", s)
+    # A citation is tied to the word before it, so "[36]." can never open a line or page alone (M8)
+    s = CITE_TIED.sub(lambda m: ("~" if m.group(0)[0] == " " else "") + r"\cite{"
+                      + ",".join(CITE_ALL.findall(m.group(0))) + "}", s)
     # project-document references used by the appendix, e.g. [docs/PROMPT_HISTORY.md, רשומה 002]
     # paths go into \nolinkurl so that long paths can break at "/" (overfull box, IR-13)
     def _projref(m):
@@ -88,7 +94,7 @@ def inline(s):
         path = parts[0].strip().replace(r"\_", "_")
         rest = ("," + parts[1]) if len(parts) > 1 else ""
         return r"\projref{\nolinkurl{" + path + "}" + rest + "}"
-    s = re.sub(r"\[((?:docs|agents|chapters|python|prompts)/[^\]]+)\]", _projref, s)
+    s = re.sub(r"\[((?:docs|agents|chapters|python|prompts|scripts|latex|\.claude)/[^\]]*)\]", _projref, s)
     s = re.sub(r"(איור|טבלה)\s+(\d|נ)\.(\d+)",
                lambda m: f"{m[1]}~\\ref{{{'fig' if m[1] == 'איור' else 'tab'}:{label_id(m[2])}.{m[3]}}}", s)
     s = re.sub(r"(\s)-\s", r"\1--\\ ", s)

@@ -15,9 +15,13 @@
 %                      breakable insights box (near-empty pages, IR-15); bibliography ragged-right,
 %                      URLs breakable without stretch, entries kept whole; back-matter opener
 %                      without the appendix label.
+%   1.3.0 (2026-11-30) M8 (v1.0.1): no line breaks inside inline math, so an equation is never
+%                      split across lines of an RTL paragraph with its operator on the wrong side
+%                      (D-m5b-03); math glue with little stretch; no widow/club lines; URL scheme
+%                      kept unbreakable in the bibliography (D-m5b-06).
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{aibook}[2026/11/18 v1.2.0 Hebrew popular-science book class (LuaLaTeX)]
-\def\aibook@version{1.2.0}
+\ProvidesClass{aibook}[2026/11/30 v1.3.0 Hebrew popular-science book class (LuaLaTeX)]
+\def\aibook@version{1.3.0}
 
 \RequirePackage{iftex}
 \ifluatex\else
@@ -72,7 +76,12 @@
 \newfontfamily\hebrewfonttt[Script=Hebrew,Ligatures=NoCommon]{Assistant}
 % Bibliography: IEEE numeric style, citation order (biblatex must follow polyglossia)
 \RequirePackage[style=ieee,backend=biber,sorting=none,dashed=false,doi=true,url=true,isbn=false]{biblatex}
-\DeclareFieldFormat{url}{\url{#1}}
+% The scheme ("https://") is kept in one unbreakable box together with the first host character,
+% so a URL can no longer break right after "https:" (D-m5b-06, entry [60] in v1.0). The link
+% target is the full URL. URLs without "://" fall back to a plain \url.
+\def\aibook@urlsplit#1://#2#3\aibook@urlend{\mbox{\nolinkurl{#1://#2}}\nolinkurl{#3}}
+\DeclareFieldFormat{url}{\in@{://}{#1}%
+  \ifin@\href{#1}{\aibook@urlsplit#1\aibook@urlend}\else\url{#1}\fi}
 % URLs break after any character with no stretchable glue; each entry stays on one page (M5B).
 \setcounter{biburlnumpenalty}{9000}\setcounter{biburlucpenalty}{9000}\setcounter{biburllcpenalty}{9000}
 \renewcommand*{\bibfont}{\small\raggedright}
@@ -82,6 +91,16 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.55em plus 0.15em}
 \emergencystretch=2em
+% Inline math is never broken across lines (D-m5b-03): in an RTL paragraph LuaTeX places the
+% continuation of an LTR formula at the right edge of the next line, so a split at "+" or "="
+% reads backwards. The longest inline formula in the book fits on one line.
+\binoppenalty=10000 \relpenalty=10000
+% ...and the spaces inside a formula barely stretch, so a justified line with an unbreakable
+% formula widens the word spaces instead of pulling "x = 0.9" apart (M8).
+\thickmuskip=5mu plus 1mu \medmuskip=4mu plus 1mu minus 2mu
+% No widow or club lines: with \raggedbottom this costs only white space at the page foot,
+% never stretched gaps (v1.0 page 24 opened with the single-word line "בנפרד [36].", M8).
+\widowpenalty=10000 \clubpenalty=10000
 \raggedbottom                         % no stretched white gaps between paragraphs (D-m5a-08)
 \renewcommand{\topfraction}{0.85}\renewcommand{\bottomfraction}{0.6}
 \renewcommand{\textfraction}{0.12}\renewcommand{\floatpagefraction}{0.75}
