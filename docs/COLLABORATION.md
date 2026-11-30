@@ -12,7 +12,8 @@
 | 2026-11-27 | [`f2aa6d0`](https://github.com/greenlivnat/HW2/commit/f2aa6d0), ‏[`1cb4a5d`](https://github.com/greenlivnat/HW2/commit/1cb4a5d) | ‏**Liat Kafezider** | הביקורת העצמאית ב-Codex: תיעוד, טלאי מוצע, בדיקות רגרסיה, ‏Skills של Codex ופרומפטים 15–18. ה-push היה לענף `liat/assignment02-critical-review` |
 | 2026-11-27 | [PR #1](https://github.com/greenlivnat/HW2/pull/1) | נפתח מהענף של ליאת (לפי `COLLABORATION.md`, ‏Codex פתח אותו בהנחייתה) | בקשת ביקורת ל-`greenlivnat` |
 | 2026-11-29 | [`9be9026`](https://github.com/greenlivnat/HW2/commit/9be9026) | ‏**greenlivnat** (committer: ‏GitHub) | מיזוג PR #1 ל-main בממשק GitHub |
-| 2026-11-30 | ‏`58fa427` … (ענף `livnat/final-academic-remediation`) | ‏`AI Book Project` | ‏M8: שילוב הטלאי של ליאת, אימות, תיקונים, QA ו-v1.0.1 (ראו §4) |
+| 2026-11-30 | ‏`58fa427` … `0e54601` (ענף `livnat/final-academic-remediation`) | ‏`AI Book Project` | ‏M8: שילוב הטלאי של ליאת, אימות, תיקונים, QA ו-v1.0.1 (ראו §4) |
+| 2026-11-30 | [PR #2](https://github.com/greenlivnat/HW2/pull/2), מיזוג `a438e5d`, תגית v1.0.1, [Release](https://github.com/greenlivnat/HW2/releases/tag/v1.0.1) | ‏greenlivnat (דרך ה-API, מסשן Claude Code, באישור המחברות, `prompts/20`) | פרסום v1.0.1. בקשת ביקורת נשלחה ל-liatkaf |
 
 ## 2. התרומה של ליאת (לפי ראיות)
 - **ביקורת עצמאית בכלי אחר ובסביבה אחרת:** ‏Codex בממשק שורת פקודה. היו בה מבקר אקדמי, מבקר עימוד, מבקר טכני, ‏Fixer ו-Detector עצמאי. ראיות: [`docs/CODEX_REVIEW.md`](CODEX_REVIEW.md), [`agents/codex/skills/`](../agents/codex/skills/README.md).
@@ -40,9 +41,9 @@
 ## 5. משימות אנושיות שנותרו (לא ידומו מחשבון אחר)
 | # | משימה | מי | למה |
 |---|---|---|---|
-| H1 | לפתוח PR מהענף `livnat/final-academic-remediation` ל-main, ולבקש את ביקורת ליאת | לבנת | המשוב ממטלה 01 דורש push ו-pull של שתי השותפות ותרומה נפרדת |
+| H1 ✅ | ‏PR #2 נפתח מהחשבון greenlivnat ונשלחה בקשת ביקורת ל-liatkaf (2026-11-30) | לבנת | המשוב ממטלה 01 דורש push ו-pull של שתי השותפות ותרומה נפרדת |
 | H2 | לבקר את ה-PR, להשאיר הערה או אישור מהחשבון שלה, ואחרי המיזוג להריץ `git pull` ולתעד את הפלט | ליאת | אין עדיין ראיה ב-Git ל-pull של ליאת אחרי מיזוג |
-| H3 | אישור מפורש למיזוג, לתגית `v1.0.1` ול-GitHub Release | שתיהן | כלל הפרויקט: אין מיזוג או פרסום בלי אישור אנושי |
+| H3 ✅ | אישור מפורש (`prompts/20_final_publish.txt`): מוזג `a438e5d`, תגית ו-Release נוצרו | שתיהן | כלל הפרויקט: אין מיזוג או פרסום בלי אישור אנושי |
 | H4 | הגשת `LIATLVNT-ex02.pdf` במודל (כל סטודנטית בנפרד), בתבנית הרשמית של המרצה | כל אחת | התבנית אינה בריפוזיטורי (ראו `docs/FINAL_SUBMISSION_AUDIT.md`) |
 
 > **הערה על זהות ה-commits:** ה-commits של Claude Code נעשו בזהות `AI Book Project <book@localhost>`, לפי החלטה D3. הזהות הזו לא שונתה בדיעבד, ולא תשונה. היסטוריה לא נכתבת מחדש.

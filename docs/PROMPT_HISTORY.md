@@ -599,4 +599,8 @@ The original session supplied the verbatim [initial assignment](../prompts/15a_c
 ## רשומה 020 (M9): פרסום v1.0.1 (2026-11-30)
 - **הפרומפט, כלשונו:** [`prompts/20_final_publish.txt`](../prompts/20_final_publish.txt). לפי המשתמשת, הספר עבר ביקורת חיצונית נוספת ב-ChatGPT ונמצא מתאים לפרסום. הדוח של אותה ביקורת אינו בריפוזיטורי.
 - **אישור:** המשתמשת אישרה במפורש PR, מיזוג ל-main, תגית v1.0.1 ו-GitHub Release. תוכן הספר לא שונה, ולא הייתה הידור מחדש. ה-PDF שפורסם הוא הקובץ שאומת ב-M8 (`767753b8…`).
-- **תוצאות הפרסום** (PR, מיזוג, תגית, Release ואימות הורדה): נרשמות כאן אחרי אישור השרת. ראו את ה-commit שאחרי התגית.
+- **תוצאות הפרסום (כולן אושרו בתשובת השרת):**
+  - [PR #2](https://github.com/greenlivnat/HW2/pull/2) נפתח מהחשבון greenlivnat, ונשלחה בקשת ביקורת ל-liatkaf. ‏main לא מוגן, ולכן GitHub לא חייב ביקורת. ה-PR היה mergeable/clean, עם 12 commits ו-95 קבצים. הוא מוזג ב-merge commit ‏`a438e5d`, בלי squash ובלי force.
+  - תגית `v1.0.1` (annotated) על `a438e5d`. התגיות v0.1–v1.0 לא שונו.
+  - [GitHub Release v1.0.1](https://github.com/greenlivnat/HW2/releases/tag/v1.0.1), מסומן Latest. הנכס `book_v1.0.1.pdf` (657,808 בתים) הורד בלי הזדהות: ‏SHA-256 ‏`767753b8…b714b2`, זהה לקובץ המקומי, ‏45 עמודים.
+  - commit התיעוד הזה נוסף אחרי התגית. התגית מצביעה על גרסת ההגשה המאומתת, ו-commit זה רק מתעד את הפרסום, כמו ב-M7.
